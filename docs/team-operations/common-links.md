@@ -9,7 +9,7 @@ Websites the Lutheran Roboteers use all season: official *FIRST* resources, even
 | [*FIRST* Robotics Competition](https://www.firstinspires.org/programs/frc/) | Program news, registration and season information |
 | [Game & season page](https://www.firstinspires.org/programs/frc/game-and-season) | This season's game, the kickoff broadcast and season materials |
 | [Current game manual](https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf) | The official rules. Always the final authority |
-| [Official Q&A](https://frc-qa.firstinspires.org/) | Official answers to rules questions. Anyone can read and follow questions; only the team's designated asker can post |
+| [Official Q&A](https://frc-qa.firstinspires.org/) | Official answers to rules questions. Anyone can read and follow questions; each team posts through its designated asker |
 | [*FIRST* event site](https://frc-events.firstinspires.org/team/4329) | Official schedules, rankings, results and awards for every event |
 
 ## Event data and scouting

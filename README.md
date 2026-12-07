@@ -31,14 +31,14 @@ Open http://127.0.0.1:8000.
 
 The site's address (`site_url`) and repository link (`repo_url`) are filled in automatically by `.github/workflows/deploy.yml` from whichever account hosts the repository, so nothing needs editing when the repository moves (for example from a personal account to the team's organization: **Settings → General → Transfer ownership**, then repeat step 2 there).
 
-## Who can publish
+## How changes are published
 
-Only approved **editors** can publish changes. Everyone else sends suggestions through the suggestion form on the site (Microsoft Forms, no account needed) or their crew lead. See `docs/the-legacy/contributing.md` (Suggest a Change) and `docs/the-legacy/editors.md` (Editor Guide).
+Approved **editors** publish changes. Suggestions come in through the suggestion form on the site (Microsoft Forms, no account needed) or through a crew lead. See `docs/the-legacy/contributing.md` (Suggest a Change) and `docs/the-legacy/editors.md` (Editor Guide).
 
-### One-time GitHub setup for editor-only publishing
+### One-time GitHub setup for publishing
 
 1. **Create a free GitHub organization** for the team and put this repository in it. Keep the repository **public**: on GitHub's free plan, approval rules and GitHub Pages hosting only work on public repositories.
-2. **Create a team** in the organization called `legacy-editors` and add the approved editors. Give that team **Write** access to this repository. Nobody else needs access to read the site or submit suggestions.
+2. **Create a team** in the organization called `legacy-editors` and add the approved editors. Give that team **Write** access to this repository. Reading the site and sending suggestions don't need GitHub access.
 3. **Turn on code owners:** in `.github/CODEOWNERS`, replace the placeholder with `* @<your-org>/legacy-editors` and remove the `#`.
 4. **Protect the `main` branch** (Settings → Rules → Rulesets, or Settings → Branches) with these rules:
     - Require a pull request before merging

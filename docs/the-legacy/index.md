@@ -5,7 +5,7 @@ hide:
 
 # The Legacy
 
-The Legacy is the knowledgebase of the Lutheran Roboteers, FRC Team 4329: what the team has learned, written down so every new member can build on it. Only approved editors publish changes; anyone can suggest one.
+The Legacy is the knowledgebase of the Lutheran Roboteers, FRC Team 4329: what the team has learned, written down so every new member can build on it. Approved editors publish changes, and anyone can suggest one.
 
 | Page | What's in it |
 |---|---|

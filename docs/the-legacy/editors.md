@@ -1,12 +1,12 @@
 # Editor Guide
 
-This page is for The Legacy's approved **editors**: the people who can publish changes. Everyone else should [suggest a change](contributing.md) instead.
+This page is for The Legacy's approved **editors**, who publish changes. Have a change in mind? [Suggest a change](contributing.md).
 
-## Who can publish
+## How publishing works
 
 Publishing is controlled on GitHub:
 
-- Only members of the **editors** group on The Legacy's GitHub repository can change it.
+- Changes are published by members of the **editors** group on The Legacy's GitHub repository.
 - Every change goes through a **pull request**, and **another editor must approve it** before it's published.
 - Once a pull request is merged, the site updates automatically within a few minutes.
 
@@ -17,7 +17,7 @@ Whenever the list of approved editors changes, update the GitHub editors group a
 
 ## Handling suggestions
 
-Suggestions from the form collect in its **responses spreadsheet**, which is the **suggestion queue**. Only editors it's shared with can open it.
+Suggestions from the form collect in its **responses spreadsheet**, which is the **suggestion queue**. It's shared with the approved editors.
 
 <div class="rb-suggest-queue" markdown>
 </div>

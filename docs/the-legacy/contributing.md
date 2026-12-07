@@ -2,7 +2,7 @@
 
 The Legacy is only as good as what we pass on. If something here is wrong, confusing, out of date or missing, tell us, so the Lutheran Roboteers who come after you get it right.
 
-Only approved **editors** publish changes to The Legacy. Everyone else sends suggestions, and an editor reviews them and makes the update.
+Approved **editors** publish changes to The Legacy. Send in a suggestion, and an editor reviews it and makes the update.
 
 ## How to send a suggestion
 
