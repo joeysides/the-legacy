@@ -1,0 +1,54 @@
+{#-
+  The Legacy: Material's content partial, plus two home-page sections built from
+  extra.season in mkdocs.yml. In docs/index.md, these placeholders are replaced:
+    <div class="rb-countdown-slot"></div>  ->  season tracker with the countdown inside it (filled in by countdown.js)
+    <div class="rb-events-slot"></div>     ->  "This season's events" table
+-#}
+{% include "partials/tags.html" %}
+{% include "partials/actions.html" %}
+{% if "<h1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true)}}</h1>
+{% endif %}
+{% set html = page.content %}
+{% set season = config.extra.season %}
+{% if page.is_homepage and season %}
+  {% set countdown %}
+    <div class="rb-tracker" hidden aria-label="Season tracker">
+      <div class="rb-tr-head"><span class="rb-tr-title">{{ season.year }} season tracker</span><span class="rb-tr-status"></span></div>
+      <div class="rb-countdown" hidden data-season='{{ season.events | tojson | forceescape }}'>
+        <div class="rb-cd-label">Countdown to</div>
+        <div class="rb-cd-name"></div>
+        <div class="rb-cd-tiles" aria-live="off">
+          <div class="rb-cd-tile"><span data-u="d">0</span><small>days</small></div>
+          <div class="rb-cd-tile"><span data-u="h">0</span><small>hours</small></div>
+          <div class="rb-cd-tile"><span data-u="m">0</span><small>minutes</small></div>
+          <div class="rb-cd-tile"><span data-u="s">0</span><small>seconds</small></div>
+        </div>
+        <div class="rb-cd-now"></div>
+        <div class="rb-cd-when"></div>
+      </div>
+      <div class="rb-tr-track"><div class="rb-tr-rail"><div class="rb-tr-fill"></div></div><ol class="rb-tr-stages"></ol><span class="rb-tr-marker" role="button" tabindex="0" aria-label="Dozer, marking where we are in the season"><img src="{{ base_url }}/assets/images/dozer-a.png" data-alt-src="{{ base_url }}/assets/images/dozer-b.png" alt="" width="240" height="140"></span></div>
+    </div>
+  {% endset %}
+  {% set events %}
+    <h2 id="this-seasons-events">This season's events</h2>
+    <p>The {{ season.year }} game is <strong>{{ season.game }}</strong>. Here's where the Lutheran Roboteers will be this season.</p>
+    <div class="md-typeset__scrollwrap rb-events"><div class="md-typeset__table"><table>
+      <thead><tr><th>Event</th><th>Dates</th></tr></thead>
+      <tbody>
+        {% for e in season.events %}
+          <tr data-start="{{ e.start }}" data-end="{{ e.end }}">
+            <td><strong>{{ e.name }}</strong>{% if e.detail %} <span class="rb-ev-detail">({{ e.detail }})</span>{% endif %}</td>
+            <td>{{ e.dates }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table></div></div>
+    <p>Schedules, match results and live streams: <a href="{{ season.schedule_link }}" target="_blank" rel="noopener">the team's {{ season.year }} page on <em>FIRST</em>'s event site</a> and <a href="https://www.thebluealliance.com/team/4329" target="_blank" rel="noopener">The Blue Alliance</a>.</p>
+  {% endset %}
+  {% set html = html | replace('<div class="rb-countdown-slot"></div>', countdown) | replace('<div class="rb-events-slot"></div>', events) %}
+{% endif %}
+{{ html }}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

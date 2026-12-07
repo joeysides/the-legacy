@@ -1,0 +1,22 @@
+{#- The Legacy: custom "page not found" page, starring Hopper. -#}
+{% extends "main.html" %}
+{% block site_nav %}{% endblock %}
+{% block content %}
+  <div class="rb-404">
+    <figure class="rb-404-photo">
+      <img src="{{ 'assets/images/hopper-404.jpg' | url }}" alt="Hopper, in safety glasses and a red bandana, at a competition" width="640" height="800">
+      <figcaption>Hopper, professional page finder</figcaption>
+    </figure>
+    <div class="rb-404-text">
+      <div class="rb-404-code" aria-hidden="true">404</div>
+      <h1>This page hopped away.</h1>
+      <p>Hopper searched the whole pit and came up empty. The page you're looking for may have moved, been renamed, or never existed.</p>
+      <p class="rb-404-sub">Don't worry: Hopper's on it. In the meantime, hop over to one of these.</p>
+      <div class="rb-404-actions">
+        <a class="md-button md-button--primary" href="{{ nav.homepage.url | url }}">Hop back home</a>
+        <label class="md-button" for="__search">Search The Legacy</label>
+      </div>
+      <p class="rb-404-note">Followed a broken link on The Legacy? <a href="{{ ('the-legacy/contributing/' if config.use_directory_urls else 'the-legacy/contributing.html') | url }}">Let an editor know</a>.</p>
+    </div>
+  </div>
+{% endblock %}

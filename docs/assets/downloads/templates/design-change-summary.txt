@@ -1,0 +1,6 @@
+DESIGN CHANGE: <subsystem>: <one-line summary>
+What changed: 
+Why: 
+Affects: <subsystems / people you already talked to>
+Status: proposed | approved | built | tested
+Links: <CAD, photos, test data>

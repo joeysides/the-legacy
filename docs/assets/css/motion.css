@@ -1,0 +1,619 @@
+/* Roboteers motion
+   Short, purposeful animations using only transform and opacity (smooth on phones).
+   Everything is switched off for visitors who ask their device for reduced motion. */
+
+:root {
+  --rb-ease: cubic-bezier(0.22, 1, 0.36, 1);   /* fast start, soft landing */
+  --rb-fast: 0.25s;
+  --rb-med: 0.6s;
+}
+
+@keyframes rb-rise   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rb-arrive { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes rb-track  { from { opacity: 0; letter-spacing: 0.6em; } to { opacity: 1; letter-spacing: 0.12em; } }
+@keyframes rb-glint  { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes rb-glint2 { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes rb-drift  { from { background-position: 0 0, 0 0; } to { background-position: 48px 48px, 48px 48px; } }
+
+/* ---------- Home hero ---------- */
+.md-typeset .rb-hero { position: relative; isolation: isolate; padding-top: 1rem; }
+
+/* Faint "blueprint" grid behind the logo, fading out at the edges */
+.md-typeset .rb-hero::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.5rem 0 0;
+  background-image:
+    linear-gradient(rgba(138, 138, 138, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 138, 138, 0.10) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 75%);
+  animation: rb-drift 30s linear infinite;
+}
+[data-md-color-scheme="default"] .md-typeset .rb-hero::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+}
+
+.md-typeset .rb-logo-wrap {
+  position: relative; display: inline-block; width: min(560px, 100%);
+  animation: rb-arrive 0.9s var(--rb-ease) both;
+}
+.md-typeset .rb-logo-wrap img { display: block; width: 100%; height: auto; }
+
+/* Light sweeping across the logo, masked to the logo's own shape */
+.md-typeset .rb-logo-wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.65) 50%, transparent 58%);
+  background-size: 250% 100%; background-position: 160% 0;
+  -webkit-mask: url("../images/logo-full.png") center / contain no-repeat;
+          mask: url("../images/logo-full.png") center / contain no-repeat;
+  animation: rb-glint 1.4s 0.9s ease-in-out both;
+}
+.md-typeset .rb-logo-wrap:hover::after { animation: rb-glint2 1.1s ease-in-out both; }
+
+.md-typeset .rb-hero h1 { animation: rb-track 1s 0.35s var(--rb-ease) both; }
+.md-typeset .rb-hero .rb-tagline { animation: rb-rise var(--rb-med) 0.75s var(--rb-ease) both; }
+.md-typeset .rb-hero p:last-child { animation: rb-rise var(--rb-med) 0.95s var(--rb-ease) both; }
+
+/* ---------- Page titles ---------- */
+.md-content__inner > h1:first-of-type { animation: rb-rise var(--rb-med) var(--rb-ease) both; }
+
+/* ---------- Header: tip of the hat ---------- */
+.md-header__button.md-logo img { transition: transform 0.35s var(--rb-ease); transform-origin: 50% 50%; }
+.md-header__button.md-logo:hover img { transform: rotate(12deg); }
+
+/* ---------- Menu tabs: underline that slides in ---------- */
+.md-tabs__link { position: relative; }
+.md-tabs__link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.35rem; height: 2px;
+  background: var(--md-accent-fg-color); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--rb-fast) var(--rb-ease);
+}
+.md-tabs__link:hover::after,
+.md-tabs__item--active .md-tabs__link::after { transform: scaleX(1); }
+
+/* ---------- Home cards ---------- */
+.md-typeset .grid.cards > ul > li {
+  transition: transform var(--rb-fast) var(--rb-ease), border-color var(--rb-fast), box-shadow var(--rb-fast);
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px -14px rgba(77, 91, 255, 0.55);
+}
+.md-typeset .grid.cards .lg { transition: transform 0.35s var(--rb-ease); }
+.md-typeset .grid.cards > ul > li:hover .lg { transform: scale(1.15) rotate(-6deg); }
+/* Whole card is the link: the title link stretches over the card */
+.md-typeset .grid.cards > ul > li { position: relative; cursor: pointer; }
+.md-typeset .grid.cards a.rb-card-link { color: inherit; }
+.md-typeset .grid.cards a.rb-card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.md-typeset .grid.cards a.rb-card-link:focus-visible { outline: none; }
+.md-typeset .grid.cards > ul > li:focus-within {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 10px 28px -14px rgba(77, 91, 255, 0.55);
+}
+
+/* Logo download cards */
+.md-typeset .rb-logos a { transition: transform var(--rb-fast) var(--rb-ease), border-color var(--rb-fast); }
+.md-typeset .rb-logos a:hover { transform: translateY(-3px); }
+.md-typeset .rb-logos img { transition: transform 0.35s var(--rb-ease); }
+.md-typeset .rb-logos a:hover img { transform: scale(1.05); }
+
+/* ---------- Scroll reveal (only when JavaScript is running) ---------- */
+.rb-js:not(.rb-fallback) .rb-reveal { opacity: 0; transform: translateY(16px); }
+.rb-js .rb-reveal.rb-in {
+  opacity: 1; transform: none;
+  transition: opacity var(--rb-med) var(--rb-ease), transform var(--rb-med) var(--rb-ease);
+  transition-delay: calc(var(--rb-i, 0) * 70ms);
+}
+/* Cards keep their hover lift after revealing */
+.rb-js .grid.cards > ul > li.rb-reveal.rb-in:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+/* Section headings: the rule under each h2 draws in from the left */
+.rb-js .md-typeset h2 { position: relative; border-bottom-color: transparent; }
+.rb-js .md-typeset h2::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, var(--md-accent-fg-color) 0 3rem, var(--rb-gray-dark) 3rem);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.9s var(--rb-ease) 0.15s;
+}
+.rb-js .md-typeset h2.rb-in::after,
+.rb-fallback .md-typeset h2::after { transform: scaleX(1); }
+
+/* REP process chips appear one after another */
+.rb-js:not(.rb-fallback) .md-typeset .rep-flow span.rb-reveal:not(.rb-in) { transform: translateX(-10px); }
+
+/* ---------- Reduced motion: no animation at all ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rb-js .rb-reveal { opacity: 1 !important; transform: none !important; }
+  .rb-js .md-typeset h2::after { transform: scaleX(1); }
+}
+
+/* ---------- Frosted-glass header ---------- */
+.md-header, .md-tabs {
+  background-color: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+          backdrop-filter: saturate(140%) blur(12px);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .md-header, .md-tabs { background-color: var(--rb-black); }
+}
+
+/* ---------- Reading progress bar ---------- */
+.rb-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 5;
+  background: var(--md-accent-fg-color);
+  transform: scaleX(0); transform-origin: left; pointer-events: none;
+  box-shadow: 0 0 8px rgba(77, 91, 255, 0.6);
+}
+
+/* ---------- Spotlight cards ---------- */
+.md-typeset .grid.cards > ul > li { overflow: hidden; }
+.md-typeset .grid.cards > ul > li::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(77, 91, 255, 0.18), transparent 70%);
+  transition: opacity var(--rb-fast);
+}
+.md-typeset .grid.cards > ul > li:hover::before { opacity: 1; }
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li::before {
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 7, 143, 0.10), transparent 70%);
+}
+
+/* ---------- Season timeline ---------- */
+.md-typeset .rb-timeline { position: relative; margin: 1.2rem 0 1.6rem; padding-left: 2rem; }
+.md-typeset .rb-timeline::before {
+  content: ""; position: absolute; left: 0.45rem; top: 0.4rem; bottom: 0.4rem; width: 2px;
+  background: linear-gradient(var(--md-accent-fg-color), var(--rb-gray-dark));
+  transform-origin: top;
+}
+.rb-js:not(.rb-fallback) .md-typeset .rb-timeline::before { transform: scaleY(0); transition: transform 1.4s var(--rb-ease) 0.1s; }
+.rb-js .md-typeset .rb-timeline.rb-in::before { transform: scaleY(1); }
+.md-typeset .rb-step { position: relative; padding-bottom: 1.1rem; }
+.md-typeset .rb-step:last-child { padding-bottom: 0; }
+.md-typeset .rb-step::before {
+  content: ""; position: absolute; left: -1.85rem; top: 0.35rem; width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  background: var(--md-default-bg-color); border: 2px solid var(--md-accent-fg-color);
+  box-shadow: 0 0 0 4px var(--md-default-bg-color);
+}
+.md-typeset .rb-step:last-child::before { background: var(--md-accent-fg-color); }
+.md-typeset .rb-step p { margin: 0.2em 0; }
+.md-typeset .rb-step-title { display: block; font-size: 0.95rem; font-weight: 700; margin-top: 0.1rem; }
+.md-typeset .rb-when {
+  display: block; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-js .md-typeset .rb-timeline::before { transform: none !important; }
+}
+
+/* ---------- Smooth page transitions ----------
+   Cross-document View Transitions: when moving between pages of The Legacy,
+   the old page fades out and the new one rises in while the header stays put.
+   Browsers without support simply load the next page normally. */
+@view-transition { navigation: auto; }
+.md-header { view-transition-name: rb-header; }
+.md-tabs { view-transition-name: rb-tabs; }
+
+/* Old page slides left, blurs and fades; new page slides in from the right and sharpens. */
+@keyframes rb-vt-out { to { opacity: 0; transform: translateX(-60px) scale(0.98); filter: blur(6px); } }
+@keyframes rb-vt-in  { from { opacity: 0; transform: translateX(60px) scale(0.98); filter: blur(6px); } }
+::view-transition-old(root) { animation: rb-vt-out 0.24s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: rb-vt-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+/* Behind the fading pages, show the site's own background (not the browser's default white) */
+html:has(body[data-md-color-scheme="slate"]) { background-color: #0b0b0b; }
+html:has(body[data-md-color-scheme="default"]) { background-color: #ffffff; }
+::view-transition { background-color: inherit; }
+
+/* Splash of color: a team-blue band sweeps right to left across the screen,
+   following the content, and passes the middle just as the new page arrives. */
+.rb-vt-wipe {
+  position: fixed; inset: 0; z-index: 100;
+  pointer-events: none;
+  view-transition-name: rb-wipe;
+}
+@keyframes rb-wipe-sweep {
+  from { background-position: 0% 0; }
+  to   { background-position: 100% 0; }
+}
+::view-transition-group(rb-wipe) {
+  animation: rb-wipe-sweep 0.62s cubic-bezier(0.45, 0, 0.25, 1) both;
+  background-image: linear-gradient(105deg,
+    transparent 48.4%,
+    #00078f 48.5%,
+    #4d5bff 50%,
+    #00078f 51.5%,
+    transparent 51.6%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+}
+::view-transition-old(rb-wipe),
+::view-transition-new(rb-wipe) { animation: none; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* ---------- Grid with moving nodes ----------
+   The hero grid and the category title band are drawn on a canvas by motion.js
+   (grid lines plus small colored nodes that travel along them, leaving a fading
+   trail). The CSS grid below is the fallback when the script or motion is off. */
+
+/* Category overview pages: a band of the same grid behind the page title */
+.md-typeset h1.rb-grid-title { position: relative; isolation: isolate; padding: 1.1rem 0 0.9rem; margin-bottom: 0.8em; }
+.md-typeset h1.rb-grid-title::before {
+  content: ""; position: absolute; z-index: -1; inset: -0.8rem -1rem -0.4rem -1rem;
+  background-image:
+    linear-gradient(rgba(138, 138, 138, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 138, 138, 0.10) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 42% 58% at 35% 50%, #000 25%, transparent 95%);
+          mask-image: radial-gradient(ellipse 42% 58% at 35% 50%, #000 25%, transparent 95%);
+  animation: rb-drift 30s linear infinite;
+}
+[data-md-color-scheme="default"] .md-typeset h1.rb-grid-title::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+}
+
+/* Canvas version (replaces the CSS grid once the script is running) */
+.rb-gridfx { position: absolute; z-index: -1; pointer-events: none; display: block; }
+.md-typeset .rb-hero > .rb-gridfx {
+  left: 0; top: -1.5rem; width: 100%; height: calc(100% + 1.5rem);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 75%);
+}
+.md-typeset h1.rb-grid-title > .rb-gridfx {
+  left: -1rem; top: -0.8rem; width: calc(100% + 2rem); height: calc(100% + 1.2rem);
+  -webkit-mask-image: radial-gradient(ellipse 42% 58% at 35% 50%, #000 25%, transparent 95%);
+          mask-image: radial-gradient(ellipse 42% 58% at 35% 50%, #000 25%, transparent 95%);
+}
+.md-typeset .rb-has-gridfx::before { content: none; }
+
+/* Category icon beside the title on each category overview page (same icon as its home-page card) */
+.md-typeset h1 .rb-title-icon { display: inline-flex; vertical-align: -0.08em; margin-right: 0.35em; color: var(--rb-blue-light); }
+.md-typeset h1 .rb-title-icon svg { width: 1em; height: 1em; fill: currentColor; filter: drop-shadow(0 0 8px rgba(77, 91, 255, 0.45)); }
+[data-md-color-scheme="default"] .md-typeset h1 .rb-title-icon { color: var(--rb-blue); }
+[data-md-color-scheme="default"] .md-typeset h1 .rb-title-icon svg { filter: none; }
+.md-typeset h1 .rb-title-icon { animation: rb-icon-pop 0.7s 0.15s var(--rb-ease) both; transition: transform 0.35s var(--rb-ease); }
+.md-typeset h1:hover .rb-title-icon { transform: scale(1.12) rotate(-6deg); }
+@keyframes rb-icon-pop { from { opacity: 0; transform: scale(0.4) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .md-typeset h1 .rb-title-icon { animation: none; transition: none; } }
+@media (max-width: 480px) { .md-typeset h1.rb-grid-title { font-size: 1.2rem; } }
+
+/* ---------- One-row header: hat, title, category tabs, toggle, search ---------- */
+.md-header { border-bottom: 2px solid var(--rb-blue); }
+.md-header .rb-header-tabs {
+  flex: 1 1 auto; border-bottom: 0; height: 2.4rem; min-width: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  view-transition-name: none; overflow: visible; color: inherit;
+}
+.md-header .rb-header-tabs .md-tabs__list { margin: 0; display: flex; justify-content: flex-start; }
+.md-header .rb-header-tabs .md-tabs__item { height: 2.4rem; padding-left: 0.3rem; padding-right: 0.3rem; }
+.md-header .rb-header-tabs .md-tabs__link { margin-top: 0; height: 100%; display: inline-flex; align-items: center; font-size: 0.6rem; }
+.md-header .rb-header-tabs .md-tabs__link::after { bottom: 0.35rem; }
+@media screen and (min-width: 76.25em) {
+  /* Title keeps a fixed width so the tabs don't jump when it switches to the page name on scroll */
+  .md-header__title { flex: 0 0 auto; width: 7.2rem; margin-left: 0.3rem; margin-right: 0.3rem; }
+  /* Compact search box so everything fits on one line */
+  .md-search__inner { width: 7rem; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner { width: 23.4rem; }
+}
+
+/* "The Legacy" in the header links home and tips the hat too */
+.md-header .rb-title-link { display: block; color: inherit; }
+.md-header .rb-title-link:hover, .md-header .rb-title-link:focus-visible { color: inherit; }
+.md-header__inner:has(.rb-title-link:hover) .md-logo img,
+.md-header__inner:has(.rb-title-link:focus-visible) .md-logo img { transform: rotate(12deg); }
+
+/* Category icons: a slow, subtle "breathing" glow behind the icon */
+@keyframes rb-breathe {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(77, 91, 255, 0.25)); }
+  50%      { filter: drop-shadow(0 0 12px rgba(77, 91, 255, 0.8)); }
+}
+.md-typeset h1 .rb-title-icon svg { animation: rb-breathe 3.6s ease-in-out 0.9s infinite; }
+[data-md-color-scheme="default"] .md-typeset h1 .rb-title-icon svg { animation-name: rb-breathe-light; }
+@keyframes rb-breathe-light {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(0, 7, 143, 0.15)); }
+  50%      { filter: drop-shadow(0 0 9px rgba(77, 91, 255, 0.55)); }
+}
+@media (prefers-reduced-motion: reduce) { .md-typeset h1 .rb-title-icon svg { animation: none; } }
+
+/* ---------- Home card layout: 2 "start here" cards, then the crews in rows of 4 ---------- */
+.md-typeset .grid.cards.rb-cards-2 > ul,
+.md-typeset .grid.cards.rb-cards-4 > ul { display: grid; gap: 0.8rem; }
+.md-typeset .grid.cards.rb-cards-2 > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.md-typeset .grid.cards.rb-cards-4 > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.md-typeset .grid.cards.rb-cards-2 { margin-bottom: 0.8rem; }
+.md-typeset .grid.cards.rb-cards-4 { margin-top: 0; }
+@media screen and (max-width: 60em) {
+  .md-typeset .grid.cards.rb-cards-4 > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 30em) {
+  .md-typeset .grid.cards.rb-cards-2 > ul,
+  .md-typeset .grid.cards.rb-cards-4 > ul { grid-template-columns: 1fr; }
+}
+
+/* ---------- Home: countdown (kickoff, then next event) ---------- */
+.md-typeset .rb-countdown { text-align: center; margin: 0.4rem auto 1.6rem; }
+.md-typeset .rb-countdown[hidden] { display: none; }
+.rb-cd-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rb-blue-light); }
+.rb-cd-name { font-family: "Revamped", sans-serif; font-size: 1.15rem; letter-spacing: 0.04em; margin: 0.15rem 0 0.6rem; }
+.rb-cd-tiles { display: inline-flex; gap: 0.6rem; }
+.rb-cd-tiles[hidden] { display: none; }
+.rb-cd-tile {
+  min-width: 4.2rem; padding: 0.5rem 0.4rem 0.4rem; border-radius: 6px;
+  border: 1px solid rgba(77, 91, 255, 0.45); background: rgba(77, 91, 255, 0.07);
+  box-shadow: 0 0 18px rgba(77, 91, 255, 0.15) inset;
+}
+.rb-cd-tile span { display: block; font-family: "Revamped", sans-serif; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rb-cd-tile small { display: block; font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+.rb-cd-now { font-size: 0.8rem; margin-top: 0.2rem; }
+.rb-cd-when { font-size: 0.7rem; opacity: 0.75; margin-top: 0.55rem; }
+[data-md-color-scheme="default"] .rb-cd-label { color: var(--rb-blue); }
+[data-md-color-scheme="default"] .rb-cd-tile { border-color: rgba(0, 7, 143, 0.35); background: rgba(0, 7, 143, 0.04); box-shadow: none; }
+@media screen and (max-width: 30em) {
+  .rb-cd-tiles { gap: 0.35rem; }
+  .rb-cd-tile { min-width: 3.6rem; }
+  .rb-cd-tile span { font-size: 1.3rem; }
+}
+
+/* This season's events table: past events dimmed */
+.md-typeset .rb-events tr.rb-ev-past td { opacity: 0.45; }
+.md-typeset .rb-events .rb-ev-detail { font-weight: normal; opacity: 0.75; }
+
+/* Keep the title grid glow from widening the page on phones (clip doesn't create a scroll box, so sticky and fixed elements are unaffected) */
+.md-content { overflow-x: clip; }
+
+/* ---------- Home: season "pizza tracker" ---------- */
+.md-typeset .rb-tracker {
+  --rb-tr-f: 0; --rb-tr-n: 6;
+  margin: 0.4rem auto 2rem; padding: 0.9rem 1.1rem 1.1rem; max-width: 40rem;
+  border: 1px solid rgba(77, 91, 255, 0.35); border-radius: 10px;
+  background: linear-gradient(180deg, rgba(77, 91, 255, 0.08), rgba(77, 91, 255, 0.02));
+}
+.md-typeset .rb-tracker[hidden] { display: none; }
+.rb-tr-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 0.6rem; margin-bottom: 0.9rem; }
+.rb-tr-title { font-family: "Revamped", sans-serif; font-size: 0.8rem; letter-spacing: 0.06em; }
+.rb-tr-status { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rb-blue-light); }
+.rb-tr-track { position: relative; margin-top: 1.6rem; }
+/* The rail runs from the center of the first dot to the center of the last */
+.rb-tr-rail {
+  position: absolute; top: 0.62rem; left: calc(100% / var(--rb-tr-n) / 2); right: calc(100% / var(--rb-tr-n) / 2);
+  height: 6px; margin-top: -3px; border-radius: 3px; background: rgba(138, 138, 138, 0.28); overflow: hidden;
+}
+.rb-tr-fill {
+  height: 100%; width: 100%; border-radius: 3px; transform-origin: 0 50%; transform: scaleX(0); will-change: transform;
+  background: linear-gradient(90deg, #00078F, #4D5BFF 70%, #8A94FF);
+  box-shadow: 0 0 12px rgba(77, 91, 255, 0.6);
+}
+.md-typeset ol.rb-tr-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--rb-tr-n), 1fr); position: relative; }
+.md-typeset ol.rb-tr-stages > li.rb-tr-stage { margin: 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.rb-tr-dot {
+  width: 1.25rem; height: 1.25rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--md-default-bg-color); border: 2px solid rgba(138, 138, 138, 0.6);
+  position: relative; z-index: 1; transition: background 0.4s, border-color 0.4s, transform 0.4s;
+}
+.rb-tr-dot svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 0.8rem; height: 0.8rem; fill: #fff; opacity: 0; transition: opacity 0.4s; }
+.rb-tr-name { font-size: 0.62rem; font-weight: 700; margin-top: 0.45rem; line-height: 1.25; opacity: 0.6; }
+.rb-tr-when { font-size: 0.55rem; opacity: 0.5; margin-top: 0.15rem; line-height: 1.25; }
+.rb-tr-done .rb-tr-dot { background: #4D5BFF; border-color: #4D5BFF; }
+.rb-tr-done .rb-tr-dot svg { opacity: 1; }
+.rb-tr-done .rb-tr-name { opacity: 0.85; }
+.rb-tr-current .rb-tr-dot { border-color: #4D5BFF; background: var(--md-default-bg-color); }
+.rb-tr-current .rb-tr-name { opacity: 1; color: var(--rb-blue-light); }
+.rb-tr-current .rb-tr-when { opacity: 0.85; }
+.rb-tr-maybe:not(.rb-tr-done) .rb-tr-dot { border-style: dashed; }
+[data-md-color-scheme="default"] .rb-tracker { border-color: rgba(0, 7, 143, 0.25); background: rgba(0, 7, 143, 0.03); }
+[data-md-color-scheme="default"] .rb-tr-status, [data-md-color-scheme="default"] .rb-tr-current .rb-tr-name { color: var(--rb-blue); }
+[data-md-color-scheme="default"] .rb-tr-done .rb-tr-dot { background: #00078F; border-color: #00078F; }
+[data-md-color-scheme="default"] .rb-tr-current .rb-tr-dot { border-color: #00078F; }
+@media (prefers-reduced-motion: reduce) {
+  .rb-tr-marker img { animation: none !important; }
+}
+/* Countdown inside the tracker card */
+.md-typeset .rb-tracker .rb-countdown { margin: 0 0 1.2rem; padding: 0.2rem 0 1.1rem; border-bottom: 1px solid rgba(77, 91, 255, 0.22); }
+[data-md-color-scheme="default"] .md-typeset .rb-tracker .rb-countdown { border-bottom-color: rgba(0, 7, 143, 0.15); }
+/* Dozer marking where we are: drives along the end of the bar (click him to make him blush) */
+.rb-tr-marker {
+  position: absolute; z-index: 2; top: 0.62rem; width: 2.9rem; height: 1.69rem; margin: -1.5rem 0 0 -1.45rem; cursor: pointer; border-radius: 6px; outline: none;
+  left: calc(100% / var(--rb-tr-n) / 2); will-change: transform;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+.rb-tr-marker img { display: block; width: 100%; height: auto; transform-origin: 50% 95%; }
+.rb-tr-marker:focus-visible { box-shadow: 0 0 0 2px #4D5BFF; }
+[data-md-color-scheme="default"] .rb-tr-marker { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); }
+/* Phones: vertical tracker */
+@media screen and (max-width: 36em) {
+  .rb-tr-track { padding-left: 2.7rem; margin-top: 1.2rem; }
+  .rb-tr-rail { top: 0.62rem; bottom: 0.62rem; left: 3.32rem; right: auto; width: 6px; height: auto; margin: 0 0 0 -3px; }
+  .rb-tr-fill { width: 100%; height: 100%; transform-origin: 50% 0; background: linear-gradient(180deg, #00078F, #4D5BFF 70%, #8A94FF); }
+  .md-typeset ol.rb-tr-stages { grid-template-columns: 1fr; row-gap: 0.85rem; }
+  .md-typeset ol.rb-tr-stages > li.rb-tr-stage { display: grid; grid-template-columns: 1.25rem 1fr; column-gap: 0.7rem; align-items: center; text-align: left; }
+  .rb-tr-dot { grid-row: 1 / span 2; }
+  .rb-tr-name { margin-top: 0; font-size: 0.7rem; }
+  .rb-tr-when { margin-top: 0; font-size: 0.62rem; }
+  .rb-tr-marker { left: 3.32rem; top: 0.62rem; width: 2.4rem; height: 1.4rem; margin: -0.72rem 0 0 -3.15rem; }
+}
+
+/* ---------- 404 page (Hopper) ---------- */
+.md-typeset .rb-404 { display: flex; align-items: center; justify-content: center; gap: 2.4rem; flex-wrap: wrap; margin: 1.5rem auto 2rem; max-width: 46rem; }
+.md-typeset .rb-404-photo {
+  flex: 0 0 15rem; margin: 0; padding: 0.55rem 0.55rem 0.4rem; background: #f4f4f4; border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform: rotate(-4deg); transform-origin: 50% 100%;
+  animation: rb-hop 2.8s cubic-bezier(.3, 0, .3, 1) 0.6s infinite;
+}
+.md-typeset .rb-404-photo img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.md-typeset .rb-404-photo figcaption { color: #333; font-size: 0.62rem; font-style: italic; text-align: center; margin: 0.4rem 0 0; max-width: none; }
+.md-typeset .rb-404-text { flex: 1 1 18rem; }
+.md-typeset .rb-404-code {
+  font-family: "Revamped", sans-serif; font-size: 4.6rem; line-height: 1; letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #4D5BFF, #8A94FF); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px rgba(77, 91, 255, 0.35));
+}
+[data-md-color-scheme="default"] .md-typeset .rb-404-code { background-image: linear-gradient(90deg, #00078F, #4D5BFF); filter: none; }
+.md-typeset .rb-404-text h1 { font-family: "Revamped", sans-serif; font-size: 1.4rem; margin: 0.4rem 0 0.8rem; letter-spacing: 0.03em; }
+.md-typeset .rb-404-sub { opacity: 0.8; }
+.md-typeset .rb-404-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.md-typeset .rb-404-actions .md-button { margin: 0; cursor: pointer; }
+.md-typeset .rb-404-note { font-size: 0.7rem; opacity: 0.7; }
+/* Hopper hops: crouch, jump, land, settle */
+@keyframes rb-hop {
+  0%, 55%, 100% { transform: rotate(-4deg) translateY(0) scale(1, 1); }
+  8%  { transform: rotate(-4deg) translateY(0) scale(1.04, 0.95); }
+  20% { transform: rotate(3deg) translateY(-1.6rem) scale(0.98, 1.03); }
+  32% { transform: rotate(-5deg) translateY(0) scale(1.05, 0.94); }
+  40% { transform: rotate(-3deg) translateY(-0.3rem) scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .md-typeset .rb-404-photo { animation: none; } }
+@media screen and (max-width: 36em) {
+  .md-typeset .rb-404 { gap: 1.4rem; text-align: center; }
+  .md-typeset .rb-404-photo { flex-basis: 12rem; }
+  .md-typeset .rb-404-actions { justify-content: center; }
+  .md-typeset .rb-404-code { font-size: 3.6rem; }
+}
+/* Temporary: home-page link to test the 404 page */
+
+/* ---------- Easter egg: Konami code sends Hopper hopping across the screen ---------- */
+.rb-hopper { position: fixed; left: 0; bottom: 0.9rem; width: 72px; z-index: 1000; pointer-events: none; }
+.rb-hopper-body { position: relative; transform-origin: 50% 100%; }
+.rb-hopper-body img { display: block; width: 72px; height: 72px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)); }
+.rb-hopper-shadow { width: 56px; height: 10px; margin: 2px auto 0; border-radius: 50%; background: rgba(0, 0, 0, 0.45); filter: blur(2px); }
+.rb-hopper-say {
+  position: absolute; bottom: 100%; left: 50%; margin-bottom: 10px; transform: translate(-50%, 0); opacity: 0;
+  white-space: nowrap; padding: 0.25rem 0.6rem; border-radius: 999px;
+  background: #00078F; color: #fff; font: 700 0.7rem/1.2 "Revamped", sans-serif; letter-spacing: 0.06em;
+  box-shadow: 0 0 12px rgba(77, 91, 255, 0.6);
+}
+.rb-hopper-say::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #00078F; }
+@media print { .rb-hopper { display: none; } }
+
+/* ---------- Easter egg: search "water game" to flood the page ---------- */
+.rb-flood { position: fixed; inset: 0; z-index: 2000; pointer-events: none; overflow: hidden; }
+.rb-flood-water {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transform: translateY(100%);
+  background: linear-gradient(180deg, rgba(64, 156, 255, 0.55) 0%, rgba(20, 90, 200, 0.75) 45%, rgba(0, 30, 110, 0.9) 100%);
+  backdrop-filter: blur(1.5px);
+}
+.rb-wave { position: absolute; left: 0; width: 200%; height: 40px; bottom: 100%; background-repeat: repeat-x; background-size: 50% 100%; }
+.rb-wave-back {
+  height: 46px; opacity: 0.55; animation: rb-wave 3.4s linear infinite reverse;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 23 Q150 0 300 23 T600 23 T900 23 T1200 23 V46 H0Z' fill='%23409cff'/%3E%3C/svg%3E");
+}
+.rb-wave-front {
+  animation: rb-wave 2.4s linear infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q100 4 200 20 T400 20 T600 20 T800 20 T1000 20 T1200 20 V40 H0Z' fill='rgba(64,156,255,0.85)'/%3E%3C/svg%3E");
+}
+@keyframes rb-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.rb-bubble {
+  position: absolute; bottom: -30px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.15) 60%, rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.5); animation: rb-bubble linear infinite;
+}
+@keyframes rb-bubble { from { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(10px, -50vh); } to { transform: translate(-8px, -105vh); opacity: 0; } }
+.rb-flood-msg {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0;
+  font: 1.6rem/1.2 "Revamped", sans-serif; letter-spacing: 0.05em; color: #fff; text-align: center; white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(0, 20, 80, 0.7);
+}
+@media screen and (max-width: 36em) { .rb-flood-msg { font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .rb-wave, .rb-bubble { animation: none; } .rb-flood-msg { opacity: 1; } }
+
+/* ---------- Easter egg: Drive Team "Auto ran wild!" A-Stop screen ---------- */
+html.rb-astop-lock { overflow: hidden; }
+.rb-astop {
+  position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; text-align: center; padding: 1rem;
+  background: radial-gradient(ellipse at center, #1a0606 0%, #0b0b0b 70%);
+  animation: rb-astop-in 0.25s ease-out both;
+}
+.rb-astop::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 6px #e53935, inset 0 0 90px rgba(229, 57, 53, 0.55);
+  animation: rb-astop-alarm 0.8s steps(2, jump-none) infinite;
+}
+.rb-astop-inner { position: relative; max-width: 32rem; animation: rb-astop-shake 0.5s ease-in-out infinite; }
+.rb-astop-pressed .rb-astop-inner, .rb-astop-pressed::before { animation: none; }
+.rb-astop-tag {
+  display: inline-block; padding: 0.2rem 0.7rem; border-radius: 4px; background: #e53935; color: #fff;
+  font: 700 0.65rem/1.4 Roboto, sans-serif; letter-spacing: 0.2em; text-transform: uppercase;
+}
+.rb-astop h1 { font-family: "Revamped", sans-serif; font-size: 2.6rem; line-height: 1.05; margin: 0.6rem 0 0.3rem; color: #fff; letter-spacing: 0.03em; text-shadow: 0 0 22px rgba(229, 57, 53, 0.7); }
+.rb-astop-sub { font-size: 1.05rem; color: #ffcdd2; margin: 0 0 1.4rem; font-weight: 700; }
+.rb-astop-btn {
+  border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%;
+  width: min(14rem, 60vw); aspect-ratio: 1; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 30px rgba(229, 57, 53, 0.45));
+  transition: transform 0.12s ease-out; animation: rb-astop-pulse 1.1s ease-in-out infinite;
+}
+.rb-astop-btn img { display: block; width: 100%; height: 100%; }
+.rb-astop-btn:hover { transform: scale(1.04); }
+.rb-astop-btn:focus, .rb-astop-btn:focus-visible { outline: none; }
+.rb-astop-pressed .rb-astop-btn { animation: none; transform: scale(0.88); filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6)) brightness(0.85); }
+.rb-astop-done { min-height: 1.5em; margin: 1.2rem 0 0; color: #c8e6c9; font-weight: 700; font-size: 1rem; }
+.rb-astop-out { animation: rb-astop-outk 0.5s ease-in forwards; }
+@keyframes rb-astop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rb-astop-outk { to { opacity: 0; transform: scale(1.03); } }
+@keyframes rb-astop-alarm { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes rb-astop-shake { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-3px, 1px) rotate(-0.6deg); } 75% { transform: translate(3px, -1px) rotate(0.6deg); } }
+@keyframes rb-astop-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .rb-astop-inner, .rb-astop::before, .rb-astop-btn { animation: none; } }
+@media screen and (max-width: 36em) { .rb-astop h1 { font-size: 1.9rem; } }
+
+/* ---------- Easter egg: search "high tide" / "4414" for a flying battery ---------- */
+.rb-battery { position: fixed; left: 0; top: 0; z-index: 2100; pointer-events: none; height: auto; will-change: transform; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+
+/* ---------- Easter egg: ← ↑ → ← ↑ → for the cave scene ---------- */
+.rb-cave {
+  position: fixed; inset: 0; z-index: 2200; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.8rem; background: #000; cursor: pointer; animation: rb-cave-in 0.35s ease-out both;
+}
+.rb-cave--out { animation: rb-cave-out 0.45s ease-in both; }
+.rb-cave-scene { position: relative; width: min(94vw, calc(88vh * 256 / 176)); aspect-ratio: 256 / 176; }
+.rb-cave-frame { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.rb-cave-frame--b { animation: rb-cave-flick 0.5s steps(1, end) infinite; }
+.rb-cave-sword {
+  position: absolute; left: 50%; top: 54%; height: 23.5%; width: auto; transform: translateX(-50%);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35)); animation: rb-cave-sword 0.6s 0.4s ease-out both;
+}
+.rb-cave-hint { margin: 0; color: #8A8A8A; font-size: 0.65rem; letter-spacing: 0.04em; }
+@keyframes rb-cave-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rb-cave-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rb-cave-flick { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes rb-cave-sword { from { opacity: 0; transform: translate(-50%, -12%); } to { opacity: 1; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .rb-cave, .rb-cave--out, .rb-cave-sword { animation: none; }
+  .rb-cave-frame--b { animation: none; opacity: 0; }
+}
+
+/* ---------- Easter egg: click the Electrical lightning bolt for a shocked battery ---------- */
+.rb-shocked {
+  position: fixed; left: 50%; bottom: 0; z-index: 2100; width: min(16rem, 60vw); height: auto;
+  transform: translate(-50%, 105%); pointer-events: none; filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.35));
+}
+@media (prefers-reduced-motion: reduce) { .rb-shocked { transform: translate(-50%, 12%); } }
+
+/* ---------- Easter egg: click "traps" on Game Analysis ---------- */
+/* "traps" is marked: team blue with a jagged underline, and it twitches on hover */
+.rb-trap {
+  display: inline-block; cursor: pointer; color: #4D5BFF;
+  text-decoration: underline wavy rgba(77, 91, 255, 0.6); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em;
+}
+[data-md-color-scheme="default"] .rb-trap { color: #00078F; text-decoration-color: rgba(0, 7, 143, 0.5); }
+.rb-trap:hover { animation: rb-trap-twitch 0.4s ease-in-out; }
+@keyframes rb-trap-twitch { 0%, 100% { transform: none; } 25% { transform: rotate(-3deg); } 50% { transform: rotate(2.5deg); } 75% { transform: rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .rb-trap:hover { animation: none; } }
+.rb-trapper {
+  position: fixed; left: 50%; top: 50%; z-index: 2100; display: flex; align-items: center; gap: 0.8rem;
+  transform: translate(-50%, -50%); pointer-events: none;
+}
+.rb-trapper img { width: min(9rem, 32vw); height: auto; border-radius: 50%; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5)); }
+.rb-trapper-say {
+  position: relative; padding: 0.7rem 1.1rem; border-radius: 14px; background: #fff; color: #0b0b0b; white-space: nowrap;
+  font-family: "Revamped", sans-serif; font-size: clamp(1rem, 4.5vw, 1.6rem); letter-spacing: 0.03em;
+  border: 3px solid #00078F; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+.rb-trapper-say::before {
+  content: ""; position: absolute; left: -15px; top: 50%; margin-top: -9px;
+  border: 9px solid transparent; border-right: 13px solid #00078F; border-left: 0;
+}

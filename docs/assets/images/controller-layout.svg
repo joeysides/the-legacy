@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 690" width="1180" height="690" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#000000">
+<rect width="1180" height="690" fill="#ffffff"/>
+<text x="40" y="52" font-size="26" font-weight="700">Controller Layout</text>
+<text x="40" y="88" font-size="16" fill="#333333">Controller (driver / operator): <tspan fill="#8A8A8A">______________________</tspan>     Season: <tspan fill="#8A8A8A">____________</tspan></text>
+<rect x="1080" y="34" width="60" height="6" fill="#00078F"/>
+<g transform="translate(45,40)">
+<rect x="330" y="164" width="80" height="40" rx="12" stroke="#000000" stroke-width="3" fill="#ffffff"/><rect x="690" y="164" width="80" height="40" rx="12" stroke="#000000" stroke-width="3" fill="#ffffff"/>
+<text x="370" y="190" font-size="16" text-anchor="middle" font-weight="700">LT</text><text x="730" y="190" font-size="16" text-anchor="middle" font-weight="700">RT</text>
+<rect x="300" y="206" width="150" height="30" rx="14" stroke="#000000" stroke-width="3" fill="#ffffff"/><rect x="650" y="206" width="150" height="30" rx="14" stroke="#000000" stroke-width="3" fill="#ffffff"/>
+<text x="375" y="227" font-size="15" text-anchor="middle" font-weight="700">LB</text><text x="725" y="227" font-size="15" text-anchor="middle" font-weight="700">RB</text>
+<path d="M 380 240 C 330 240 296 262 282 304 L 216 516 C 200 570 228 612 276 612 C 308 612 328 592 348 560 L 388 500 L 712 500 L 752 560 C 772 592 792 612 824 612 C 872 612 900 570 884 516 L 818 304 C 804 262 770 240 720 240 Z" stroke="#000000" stroke-width="3" fill="#ffffff"/>
+<circle cx="400" cy="330" r="40" stroke="#000000" stroke-width="3" fill="#ffffff"/><circle cx="400" cy="330" r="27" fill="#f2f2f2" stroke="#000000" stroke-width="2"/>
+<text x="400" y="335" font-size="14" text-anchor="middle" font-weight="700">LS</text>
+<circle cx="630" cy="430" r="40" stroke="#000000" stroke-width="3" fill="#ffffff"/><circle cx="630" cy="430" r="27" fill="#f2f2f2" stroke="#000000" stroke-width="2"/>
+<text x="630" y="435" font-size="14" text-anchor="middle" font-weight="700">RS</text>
+<path d="M 458 390 h24 v28 h28 v24 h-28 v28 h-24 v-28 h-28 v-24 h28 Z" stroke="#000000" stroke-width="3" fill="#ffffff"/>
+<text x="470" y="406" font-size="11" text-anchor="middle">▲</text>
+<text x="470" y="460" font-size="11" text-anchor="middle">▼</text>
+<text x="440" y="435" font-size="11" text-anchor="middle">◀</text>
+<text x="500" y="435" font-size="11" text-anchor="middle">▶</text>
+<circle cx="705" cy="292" r="17" stroke="#000000" stroke-width="3" fill="#ffffff"/><text x="705" y="298" font-size="17" text-anchor="middle" font-weight="700">Y</text>
+<circle cx="667" cy="330" r="17" stroke="#000000" stroke-width="3" fill="#ffffff"/><text x="667" y="336" font-size="17" text-anchor="middle" font-weight="700">X</text>
+<circle cx="743" cy="330" r="17" stroke="#000000" stroke-width="3" fill="#ffffff"/><text x="743" y="336" font-size="17" text-anchor="middle" font-weight="700">B</text>
+<circle cx="705" cy="368" r="17" stroke="#000000" stroke-width="3" fill="#ffffff"/><text x="705" y="374" font-size="17" text-anchor="middle" font-weight="700">A</text>
+<rect x="496" y="320" width="30" height="20" rx="10" stroke="#000000" stroke-width="3" fill="#ffffff"/><rect x="574" y="320" width="30" height="20" rx="10" stroke="#000000" stroke-width="3" fill="#ffffff"/>
+<circle cx="550" cy="282" r="18" stroke="#000000" stroke-width="3" fill="#f2f2f2"/>
+</g>
+<text x="40" y="140" font-size="15" font-weight="700">LT (left trigger)</text>
+<line x1="40" y1="164" x2="230" y2="164" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,164 242,164 390,224" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="390" cy="224" r="3.5" fill="#00078F"/>
+<text x="40" y="195" font-size="15" font-weight="700">LB (left bumper)</text>
+<line x1="40" y1="219" x2="230" y2="219" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,219 242,219 363,261" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="363" cy="261" r="3.5" fill="#00078F"/>
+<text x="40" y="260" font-size="15" font-weight="700">Left stick</text>
+<line x1="40" y1="284" x2="230" y2="284" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,284 242,284 417,358" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="417" cy="358" r="3.5" fill="#00078F"/>
+<text x="40" y="315" font-size="15" font-weight="700">Left stick press (L3)</text>
+<line x1="40" y1="339" x2="230" y2="339" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,339 242,339 433,385" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="433" cy="385" r="3.5" fill="#00078F"/>
+<text x="40" y="390" font-size="15" font-weight="700">D-pad up</text>
+<line x1="40" y1="414" x2="230" y2="414" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,414 242,414 515,436" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="515" cy="436" r="3.5" fill="#00078F"/>
+<text x="40" y="445" font-size="15" font-weight="700">D-pad left</text>
+<line x1="40" y1="469" x2="230" y2="469" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,469 242,469 491,470" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="491" cy="470" r="3.5" fill="#00078F"/>
+<text x="40" y="500" font-size="15" font-weight="700">D-pad down</text>
+<line x1="40" y1="524" x2="230" y2="524" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,524 242,524 515,506" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="515" cy="506" r="3.5" fill="#00078F"/>
+<text x="40" y="555" font-size="15" font-weight="700">D-pad right</text>
+<line x1="40" y1="579" x2="230" y2="579" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="230,579 242,579 465,530 553,530 553,477" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="553" cy="477" r="3.5" fill="#00078F"/>
+<text x="950" y="140" font-size="15" font-weight="700">RT (right trigger)</text>
+<line x1="950" y1="164" x2="1140" y2="164" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,164 938,164 800,224" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="800" cy="224" r="3.5" fill="#00078F"/>
+<text x="950" y="195" font-size="15" font-weight="700">RB (right bumper)</text>
+<line x1="950" y1="219" x2="1140" y2="219" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,219 938,219 827,261" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="827" cy="261" r="3.5" fill="#00078F"/>
+<text x="950" y="260" font-size="15" font-weight="700">Y</text>
+<line x1="950" y1="284" x2="1140" y2="284" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,284 938,284 763,322" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="763" cy="322" r="3.5" fill="#00078F"/>
+<text x="950" y="315" font-size="15" font-weight="700">B</text>
+<line x1="950" y1="339" x2="1140" y2="339" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,339 938,339 803,370" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="803" cy="370" r="3.5" fill="#00078F"/>
+<text x="950" y="370" font-size="15" font-weight="700">X</text>
+<line x1="950" y1="394" x2="1140" y2="394" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,394 938,394 712,390" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="712" cy="390" r="3.5" fill="#00078F"/>
+<text x="950" y="425" font-size="15" font-weight="700">A</text>
+<line x1="950" y1="449" x2="1140" y2="449" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,449 938,449 763,420" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="763" cy="420" r="3.5" fill="#00078F"/>
+<text x="950" y="490" font-size="15" font-weight="700">Right stick</text>
+<line x1="950" y1="514" x2="1140" y2="514" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,514 938,514 697,455" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="697" cy="455" r="3.5" fill="#00078F"/>
+<text x="950" y="545" font-size="15" font-weight="700">Right stick press (R3)</text>
+<line x1="950" y1="569" x2="1140" y2="569" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="950,569 938,569 681,487" fill="none" stroke="#00078F" stroke-width="1.5"/>
+<circle cx="681" cy="487" r="3.5" fill="#00078F"/>
+<text x="480" y="140" font-size="15" font-weight="700">View</text>
+<line x1="480" y1="164" x2="580" y2="164" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="530,164 556,360" fill="none" stroke="#00078F" stroke-width="1.5"/><circle cx="556" cy="360" r="3.5" fill="#00078F"/>
+<text x="625" y="140" font-size="15" font-weight="700">Menu</text>
+<line x1="625" y1="164" x2="725" y2="164" stroke="#8A8A8A" stroke-width="1.5"/>
+<polyline points="675,164 634,360" fill="none" stroke="#00078F" stroke-width="1.5"/><circle cx="634" cy="360" r="3.5" fill="#00078F"/>
+<text x="1140" y="682" font-size="11" fill="#8A8A8A" text-anchor="end">FRC Team 4329 · The Legacy</text>
+</svg>

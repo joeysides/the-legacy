@@ -1,0 +1,39 @@
+{#-
+  The Legacy: page footer shown at the bottom of every page (except the home page).
+  - Owned by: from the page's "owner:" front matter, or the crew whose section it's in.
+  - Last updated: from the Git history (git-revision-date-localized plugin).
+  - Suggest a change to this page: opens the suggestion form (extra.suggestions.form in
+    mkdocs.yml) in a pop-up with this page filled in; without it, the Suggest a Change page.
+-#}
+{% if not page.is_homepage %}
+  {% set crews = {
+    "mechanical": "Mechanical", "electrical": "Electrical", "software": "Software",
+    "design": "Design", "strategy": "Strategy", "marketing": "Marketing"
+  } %}
+  {% set section = page.url.split("/")[0] %}
+  {% set owner = page.meta.owner if page.meta and page.meta.owner else (crews[section] ~ " crew" if section in crews else "") %}
+  {% set updated = page.meta.git_revision_date_localized if page.meta else "" %}
+  {% set idx = "" if config.use_directory_urls else "index.html" %}
+  <aside class="md-source-file rb-page-meta">
+    {% if owner %}
+      <span class="md-source-file__fact rb-owner">
+        <span class="md-icon" title="Owned by">{% include ".icons/material/account-group.svg" %}</span>
+        {% if section in crews and not (page.meta and page.meta.owner) %}
+          <span>Owned by the <a href="{{ base_url }}/{{ section }}/{{ idx }}">{{ owner }}</a></span>
+        {% else %}
+          <span>Owned by {{ owner }}</span>
+        {% endif %}
+      </span>
+    {% endif %}
+    {% if updated %}
+      <span class="md-source-file__fact">
+        <span class="md-icon" title="Last updated">{% include ".icons/material/clock-edit-outline.svg" %}</span>
+        <span>Last updated {{ updated }}</span>
+      </span>
+    {% endif %}
+    <span class="md-source-file__fact rb-suggest">
+      <span class="md-icon">{% include ".icons/material/comment-edit-outline.svg" %}</span>
+      <a class="rb-suggest-link" data-page="{{ page.title }}" href="{{ base_url }}/the-legacy/{{ 'contributing/' if config.use_directory_urls else 'contributing.html' }}">Suggest a change to this page</a>
+    </span>
+  </aside>
+{% endif %}

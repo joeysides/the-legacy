@@ -1,0 +1,33 @@
+# Builds the downloadable offline copy of The Legacy (opened from a folder, no internet).
+# Used by .github/workflows/deploy.yml; see the Editor Guide.
+INHERIT: mkdocs.yml
+use_directory_urls: false
+theme:
+  font: false            # no Google Fonts download; uses the computer's own fonts
+extra_css:
+  - assets/css/roboteers.css
+  - assets/css/motion.css
+  - assets/css/offline.css   # embedded Revamped font; logo shine off
+extra:
+  # The suggestion form needs the internet, so the offline copy links to the Suggest a Change page instead.
+  suggestions:
+    form: ""
+    responses: ""
+  # Search helper bundled with the site (Material would otherwise load it from the internet)
+  polyfills:
+    - assets/js/iframe-worker-shim.js
+plugins:
+  - search
+  - offline
+  - git-revision-date-localized:
+      type: date
+      locale: en
+      timezone: America/Chicago
+      enable_creation_date: false
+      fallback_to_build_date: true
+# The offline copy can't contain itself, so its own download link points nowhere.
+exclude_docs: |
+  assets/downloads/the-legacy-offline.zip
+validation:
+  links:
+    not_found: info

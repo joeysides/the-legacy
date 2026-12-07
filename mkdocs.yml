@@ -1,0 +1,199 @@
+site_name: The Legacy
+site_description: The Legacy, the knowledgebase of FIRST Team 4329 Lutheran Roboteers. All for one, and one for all.
+# The site's address and repository link are filled in automatically by the publish
+# workflow (.github/workflows/deploy.yml) from whichever GitHub account hosts the repository,
+# so they stay correct if the repository moves. Local builds leave them empty.
+site_url: !ENV SITE_URL
+repo_url: !ENV REPO_URL
+copyright: "FIRST Team 4329 · Lutheran Roboteers<br><em>They’ll know we are Roboteers by our hats. They’ll know we are Lutherans by our love.</em>"
+
+theme:
+  name: material
+  logo: assets/images/logo-hat.png
+  favicon: assets/images/favicon.png
+  custom_dir: overrides
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tooltips
+    - toc.follow
+
+extra_css:
+  - assets/css/roboteers.css
+  - assets/css/motion.css
+
+extra_javascript:
+  - assets/js/motion.js
+  - assets/js/countdown.js
+  - assets/js/easter-eggs.js
+  - assets/js/components.js
+  - assets/js/suggest.js
+
+# This season's events: shown on the home page ("This season's events" table)
+# and used by the home-page countdown (kickoff first, then the next event).
+# Update every season. start/end are exact times with the Central time offset
+# (-06:00 in winter, -05:00 after daylight saving time starts in March).
+# "end" is the moment the event is over (the day after its last day).
+# if_qualified: true marks events the team only attends if it qualifies.
+extra:
+  # Suggestion form (Microsoft Forms). See the Editor Guide, "Setting up the suggestion form".
+  # form: the form's pre-filled link, with the "Which page?" answer set to PAGE.
+  # responses: the link editors use to open the responses (the suggestion queue).
+  # Leave form empty and "Suggest a change" falls back to the Suggest a Change page.
+  suggestions:
+    form: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=7j51z9n-wUqvkLxRRFxGwDhhzrp4UiBHhyxPnGyB5gZUOEFJSVBKVU5OWlY0VU1DU1BXUVEyTTFGTy4u&r9cb2027403c44340826d14fb4439672a=PAGE"
+    responses: ""
+  season:
+    year: 2027
+    game: BIOCORE
+    schedule_link: https://frc-events.firstinspires.org/2027/team/4329
+    events:
+      - name: Kickoff
+        detail: BIOCORE game reveal
+        dates: "Saturday, January 9, 2027 · 11:00 a.m. Central"
+        start: "2027-01-09T11:00:00-06:00"
+        end: "2027-01-09T13:00:00-06:00"
+      - name: St. Louis Regional
+        dates: "March 10–13, 2027"
+        start: "2027-03-10T00:00:00-06:00"
+        end: "2027-03-14T00:00:00-05:00"
+      - name: Iowa Regional
+        dates: "March 24–27, 2027"
+        start: "2027-03-24T00:00:00-05:00"
+        end: "2027-03-28T00:00:00-05:00"
+      - name: FIRST Championship
+        detail: Qualification Pending
+        dates: "April 28 – May 1, 2027"
+        start: "2027-04-28T00:00:00-05:00"
+        end: "2027-05-02T00:00:00-05:00"
+        if_qualified: true
+
+markdown_extensions:
+  - abbr
+  # Glossary hover definitions: includes/abbreviations.md is added to every page
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+      check_paths: true
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+  # "Last updated" date on every page, taken from the Git history
+  - git-revision-date-localized:
+      type: date
+      locale: en
+      timezone: America/Chicago
+      enable_creation_date: false
+      fallback_to_build_date: true
+
+nav:
+  - Home: index.md
+  - New to the Team?:
+      - new-to-the-team/index.md
+      - New Member Guide: new-to-the-team/new-members.md
+      - Team History: new-to-the-team/history.md
+      - Team Culture: new-to-the-team/culture.md
+      - Shop Safety: new-to-the-team/safety.md
+      - Glossary: new-to-the-team/glossary.md
+  - Parents:
+      - parents/index.md
+  - Mechanical:
+      - mechanical/index.md
+      - Drivetrain: mechanical/drivetrain.md
+      - Intake: mechanical/intake.md
+      - Elevators & Arms: mechanical/elevators-and-arms.md
+      - Build Practices: mechanical/build-practices.md
+      - Fasteners & Hardware: mechanical/fasteners.md
+  - Electrical:
+      - electrical/index.md
+      - Components: electrical/components.md
+      - Wiring: electrical/wiring.md
+      - CAN Bus: electrical/can-bus.md
+      - Connectors: electrical/connectors.md
+      - Tools: electrical/tools.md
+      - Tuner X & REV Hardware Client: electrical/motor-tools.md
+      - Troubleshooting: electrical/troubleshooting.md
+      - Batteries: electrical/batteries.md
+      - Inspection Checklist: electrical/inspection-checklist.md
+      - Systemcore (2027): electrical/systemcore-2027.md
+  - Software:
+      - software/index.md
+      - Code Structure: software/code-structure.md
+      - PID Control: software/pid-control.md
+      - Git & Version Control: software/version-control.md
+  - Design:
+      - design/index.md
+      - Onshape CAD Habits: design/onshape-habits.md
+      - COTS Parts & FRCDesignLib: design/cots-parts.md
+      - COTS Mechanisms: design/cots-mechanisms.md
+      - Testing & Test Data: design/testing.md
+      - Engineering Process (REP): design/engineering-process.md
+  - Strategy:
+      - strategy/index.md
+      - Game Analysis: strategy/game-analysis.md
+      - Scouting: strategy/scouting.md
+  - Drive Team:
+      - drive-team/index.md
+      - Selection: drive-team/selection.md
+      - Controls: drive-team/controls.md
+      - Practice: drive-team/practice.md
+      - Practice at Home: drive-team/practice-at-home.md
+      - Match Procedures: drive-team/match-procedures.md
+  - Marketing:
+      - marketing/index.md
+      - Branding: marketing/branding.md
+      - Outreach & Sponsors: marketing/outreach-and-sponsors.md
+  - Team Operations:
+      - team-operations/index.md
+      - Design Reviews & Changes: team-operations/design-changes.md
+      - Competition Day: team-operations/competition-day.md
+      - Pit Checklist: team-operations/pit-checklist.md
+      - Seasons: team-operations/seasons/index.md
+      - Common Links: team-operations/common-links.md
+  - The Legacy:
+      - the-legacy/index.md
+      - Suggest a Change: the-legacy/contributing.md
+      - Editor Guide: the-legacy/editors.md
+      - Writing Style: the-legacy/style-guide.md
+      - Easter-Eggs: the-legacy/easter-eggs.md

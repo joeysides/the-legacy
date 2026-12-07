@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {% if "material/offline" not in config.plugins %}<link rel="preload" href="{{ 'assets/fonts/Revamped.woff2' | url }}" as="font" type="font/woff2" crossorigin>{% endif %}
+  <link rel="apple-touch-icon" href="{{ 'assets/images/apple-touch-icon.png' | url }}">
+  <script>
+    /* Turn on scroll-reveal styles before first paint. If motion.js never loads,
+       show everything after 2.5 s so nothing stays hidden. */
+    document.documentElement.classList.add("rb-js");
+    setTimeout(function () {
+      if (!window.rbMotionReady) document.documentElement.classList.add("rb-fallback");
+    }, 2500);
+  </script>
+{% endblock %}
+{% block scripts %}
+  <script>window.RB_SUGGEST = {{ (config.extra.suggestions or {}) | tojson }};</script>
+  {{ super() }}
+  <!-- Invisible layer that carries the blue sweep during page transitions. -->
+  <div class="rb-vt-wipe" aria-hidden="true"></div>
+{% endblock %}
+{# Tabs now live inside the header row (see partials/header.html) #}
+{% block tabs %}{% endblock %}
+
+{# Print button on checklist pages (front matter: printable: true) #}
+{% block content %}
+  {% if page.meta and page.meta.printable %}
+    <button type="button" class="rb-print-btn" onclick="window.print()" title="Print this checklist">
+      {% include ".icons/material/printer-outline.svg" %}<span>Print checklist</span>
+    </button>
+  {% endif %}
+  {{ super() }}
+  {# The Legacy button at the bottom of every page (except The Legacy page itself) #}
+  {% if page.url not in ["the-legacy/", "the-legacy/index.html"] %}
+    <div class="rb-legacy-link">
+      <a class="md-button md-button--primary rb-legacy-btn" href="{{ base_url }}/the-legacy/{{ '' if config.use_directory_urls else 'index.html' }}">
+        <img src="{{ base_url }}/{{ config.theme.logo }}" alt="" aria-hidden="true"><span>The Legacy</span>
+      </a>
+    </div>
+  {% endif %}
+{% endblock %}
