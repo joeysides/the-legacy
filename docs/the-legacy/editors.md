@@ -17,15 +17,19 @@ Whenever the list of approved editors changes, update the GitHub editors group a
 
 ## Handling suggestions
 
-Suggestions from the form collect in the form's **Responses** tab, which is the **suggestion queue**. Only editors who share the form can open it: go to [Microsoft Forms](https://forms.office.com), open **Suggest a Change**, then choose **Responses** and **View results** to read them one at a time.
+Suggestions from the form collect in its **responses spreadsheet**, which is the **suggestion queue**. Only editors it's shared with can open it.
 
 <div class="rb-suggest-queue" markdown>
 </div>
 
-- Check the queue (and suggestions passed on by crew members) **at least weekly**.
+New suggestions appear in the spreadsheet once it's opened, so open it to check.
+
+- Check the queue (and suggestions passed on by crew members) **at least weekly**. Filter the **Status** column to **New** (or blank) to see what still needs attention.
 - Whoever knows the topic best handles each one.
-- Make the change, or decide not to. If the person left their name, let them know what happened.
-- **Then delete that response**, so everything left in the queue still needs attention. Deleting can't be undone, so only delete once the suggestion is fully handled.
+- Once the change is published, set its **Status** to **Implemented**. If the team decides against it, set it to **Rejected**.
+- If the person left their name, let them know what happened.
+
+Keep handled rows instead of deleting them: they're a record of what was suggested and what was done.
 
 ## Setting up the suggestion form
 
@@ -42,8 +46,9 @@ Do this once, with a Microsoft account the team controls. Make it a **group form
     | 5 | First name | Text | No |
 
 2. In the form's settings, set **Anyone can respond**, and turn off recording names (the form asks for a first name instead).
-3. From the **…** menu choose **Get pre-filled URL**, turn on pre-filled answers, type `PAGE` as the answer to **Which page?**, and copy the link.
-4. In `mkdocs.yml`, paste that link into `extra.suggestions.form` and publish the change. (Optional: paste a link that opens the form's responses into `extra.suggestions.responses`, and an "Open the suggestion queue" button appears in this guide.)
+3. In the form's **Responses** tab, choose **Open in Excel**. In the workbook, add a **Status** column right after the last response column, and make it a dropdown (**Data → Data Validation → List**: `New,Implemented,Rejected`). Share the workbook **only with the editors**.
+4. From the **…** menu choose **Get pre-filled URL**, turn on pre-filled answers, type `PAGE` as the answer to **Which page?**, and copy the link.
+5. In `mkdocs.yml`, paste that link into `extra.suggestions.form`, and the workbook's link (**Share → Copy link**) into `extra.suggestions.responses`. Publish the change. The "Open the suggestion queue" button above then opens the workbook.
 
 The **Suggest a change to this page** link on every page then opens the form in a pop-up with the page filled in, and the form also appears on the [Suggest a Change](contributing.md) page. The offline copy keeps a plain link to the Suggest a Change page.
 

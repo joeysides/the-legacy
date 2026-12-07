@@ -1,8 +1,9 @@
 site_name: The Legacy
 site_description: The Legacy, the knowledgebase of FIRST Team 4329 Lutheran Roboteers. All for one, and one for all.
-# The site's address and repository link are filled in automatically by the publish
-# workflow (.github/workflows/deploy.yml) from whichever GitHub account hosts the repository,
-# so they stay correct if the repository moves. Local builds leave them empty.
+# The site's address is filled in automatically by the publish workflow
+# (.github/workflows/deploy.yml) from whichever GitHub account hosts the repository,
+# so it stays correct if the repository moves. Local builds leave it empty.
+# (No repo_url on purpose: it would add a GitHub link to the header.)
 site_url: !ENV SITE_URL
 copyright: "FIRST Team 4329 · Lutheran Roboteers<br><em>They’ll know we are Roboteers by our hats. They’ll know we are Lutherans by our love.</em>"
 
@@ -60,7 +61,7 @@ extra:
   # Leave form empty and "Suggest a change" falls back to the Suggest a Change page.
   suggestions:
     form: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=7j51z9n-wUqvkLxRRFxGwDhhzrp4UiBHhyxPnGyB5gZUOEFJSVBKVU5OWlY0VU1DU1BXUVEyTTFGTy4u&r9cb2027403c44340826d14fb4439672a=PAGE"
-    responses: ""
+    responses: "https://stem2u-my.sharepoint.com/:x:/g/personal/joey_sides_stem2u_org/cQrgEnfN5XSlQqHqXkLauceiEgUDuMHVAeJvtguM9bBk5ZcoYA"
   season:
     year: 2027
     game: BIOCORE
