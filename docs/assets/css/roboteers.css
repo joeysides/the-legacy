@@ -387,3 +387,6 @@
   .rb-suggest-box { width: 100%; height: 100%; border-radius: 0; border: 0; }
 }
 @media print { .rb-suggest-modal { display: none !important; } }
+
+/* Easter-Eggs hints: the small stacked triangles after the melody hint */
+.md-typeset .rb-tri { display: inline-block; margin-left: 0.3em; vertical-align: middle; text-align: center; font-size: 0.75em; line-height: 1; letter-spacing: 0.05em; color: var(--md-default-fg-color); }
