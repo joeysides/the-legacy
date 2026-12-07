@@ -1,6 +1,6 @@
 /* The Legacy: easter eggs.
    Konami code (↑ ↑ ↓ ↓ ← → ← → B A) on any page sends Hopper hopping across
-   the bottom of the screen. */
+   the bottom of the screen, with a "boing" on every hop. */
 (function () {
   // Find the Hopper image relative to this script, so it works on every page and in the preview
   var script = document.currentScript;
@@ -59,6 +59,7 @@
     ];
     frames[0].easing = "ease-out";
     body.animate(frames, { duration: dur / hops, iterations: hops });
+    bounces(hops, dur / hops);
     shadow.animate([
       { transform: "scale(1)", opacity: 0.45 }, { transform: "scale(0.55)", opacity: 0.15, offset: 0.45 }, { transform: "scale(1)", opacity: 0.45, offset: 0.9 }, { transform: "scale(1)", opacity: 0.45 }
     ], { duration: dur / hops, iterations: hops });
@@ -66,6 +67,51 @@
     say.animate([{ opacity: 0, transform: "translate(-50%, 6px) scale(0.8)" }, { opacity: 1, transform: "translate(-50%, 0) scale(1)", offset: 0.1 }, { opacity: 1, transform: "translate(-50%, 0) scale(1)", offset: 0.85 }, { opacity: 0, transform: "translate(-50%, -4px) scale(0.9)" }],
       { duration: dur * 0.4, delay: dur * 0.3, fill: "both" });
     travel.onfinish = done;
+  }
+
+  // A springy "boing" as each hop takes off, and a soft thump as he lands.
+  // Made by the browser (Web Audio), so there's no sound file to load.
+  function bounces(count, period) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx;
+    try { ctx = new AC(); } catch (e) { return; }
+    if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+    var p = period / 1000, start = ctx.currentTime + 0.03;
+    var master = ctx.createGain();
+    master.gain.value = 0.35;
+    master.connect(ctx.destination);
+
+    function boing(t) {
+      [[1, "sine", 1], [2, "triangle", 0.25]].forEach(function (v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = v[1];
+        o.frequency.setValueAtTime(170 * v[0], t);
+        o.frequency.exponentialRampToValueAtTime(520 * v[0], t + 0.11);
+        o.frequency.exponentialRampToValueAtTime(330 * v[0], t + 0.26);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(v[2], t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + 0.32);
+      });
+    }
+    function thump(t) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(140, t);
+      o.frequency.exponentialRampToValueAtTime(55, t + 0.09);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.5, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 0.14);
+    }
+    for (var i = 0; i < count; i++) {
+      boing(start + i * p);            // takes off at the start of each hop
+      thump(start + i * p + 0.9 * p);  // lands at 90% of the hop
+    }
+    setTimeout(function () { if (ctx.close) ctx.close(); }, period * count + 600);
   }
 })();
 
