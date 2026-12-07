@@ -168,6 +168,77 @@
       { duration: 500, delay: 2300, fill: "both", easing: "cubic-bezier(.3, 1.5, .5, 1)" });
     msg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 8700, fill: "forwards" });
     rise.onfinish = done;
+    splash(11);
+  }
+
+  // Synthesized water sound, timed to the animation: a rushing swell while the
+  // water rises, a muffled underwater rumble with bubble pops while it holds,
+  // then a gurgling drain. No audio file needed.
+  function splash(total) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx;
+    try { ctx = new AC(); } catch (e) { return; }
+    if (ctx.resume) ctx.resume();
+    var t0 = ctx.currentTime + 0.03;
+    var master = ctx.createGain();
+    master.gain.value = 0.45;
+    master.connect(ctx.destination);
+
+    // Two seconds of looping white noise to shape into water
+    var buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    var noise = ctx.createBufferSource();
+    noise.buffer = buf; noise.loop = true;
+
+    // Rush: low-pass noise that opens up as the water climbs, then closes off
+    // (sounds muffled, like being underwater) once it reaches the top
+    var lp = ctx.createBiquadFilter(), rush = ctx.createGain();
+    lp.type = "lowpass"; lp.Q.value = 0.7;
+    lp.frequency.setValueAtTime(300, t0);
+    lp.frequency.exponentialRampToValueAtTime(2600, t0 + 2.0);
+    lp.frequency.exponentialRampToValueAtTime(380, t0 + 2.9);
+    lp.frequency.setValueAtTime(380, t0 + 8.9);
+    lp.frequency.exponentialRampToValueAtTime(1400, t0 + 9.6);
+    lp.frequency.exponentialRampToValueAtTime(250, t0 + total);
+    rush.gain.setValueAtTime(0.0001, t0);
+    rush.gain.exponentialRampToValueAtTime(0.9, t0 + 1.6);
+    rush.gain.exponentialRampToValueAtTime(0.35, t0 + 2.9);
+    rush.gain.setValueAtTime(0.35, t0 + 8.9);
+    rush.gain.exponentialRampToValueAtTime(0.7, t0 + 9.5);
+    rush.gain.exponentialRampToValueAtTime(0.0001, t0 + total);
+    noise.connect(lp); lp.connect(rush); rush.connect(master);
+
+    // Gurgle while it drains: a wobbling band-pass sweeping downward
+    var bp = ctx.createBiquadFilter(), gurgle = ctx.createGain(), lfo = ctx.createOscillator(), depth = ctx.createGain();
+    bp.type = "bandpass"; bp.Q.value = 6;
+    bp.frequency.setValueAtTime(900, t0 + 8.9);
+    bp.frequency.exponentialRampToValueAtTime(220, t0 + total);
+    lfo.frequency.value = 7; depth.gain.value = 180;
+    lfo.connect(depth); depth.connect(bp.frequency);
+    gurgle.gain.setValueAtTime(0.0001, t0);
+    gurgle.gain.setValueAtTime(0.0001, t0 + 8.9);
+    gurgle.gain.exponentialRampToValueAtTime(0.8, t0 + 9.4);
+    gurgle.gain.exponentialRampToValueAtTime(0.0001, t0 + total);
+    noise.connect(bp); bp.connect(gurgle); gurgle.connect(master);
+
+    // Bubble pops: short sine "bloops" whose pitch shoots upward
+    function bubble(t, f) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(f, t);
+      o.frequency.exponentialRampToValueAtTime(f * 2.6, t + 0.07);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 0.1);
+    }
+    for (var b = 0; b < 26; b++) bubble(t0 + 0.6 + Math.random() * 9.6, 260 + Math.random() * 520);
+
+    noise.start(t0); lfo.start(t0);
+    noise.stop(t0 + total + 0.1); lfo.stop(t0 + total + 0.1);
+    setTimeout(function () { if (ctx.close) ctx.close(); }, (total + 0.6) * 1000);
   }
 })();
 
