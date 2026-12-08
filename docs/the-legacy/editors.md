@@ -117,6 +117,9 @@ Parts with a 3D model are clickable where their name appears in reading text (ma
      - name: Kraken X60
        file: assets/models/kraken-x60.glb
    ```
+   The name must match the part's card title on the Components page. If the part goes by other words in page text, list them under `match` (for example `match: [PDH, Power Distribution Hub]`); `match: []` gives it only the View in 3D button.
+   If a part comes out the wrong color (Onshape's default light gray means no color was set in CAD), recolor it: `node tools/models/recolor.mjs in.glb out.glb 0.910000=#1e1e1e` changes every material named after that gray to the color you give. `tools/models/label.mjs` can put a label image on a flat part (used for the Pigeon 2.0).
+   If the file is still several megabytes, add a third number to the shrink command (for example `0.001`, or `0.003` for very detailed parts) to simplify it more.
 4. Check a page that mentions the part: the name should have the dotted underline, and clicking it should show the model.
 
 Browsers won't open 3D files from a folder, so part names aren't clickable in the offline copy.

@@ -26,10 +26,18 @@
   ].join(", ");
 
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-  var byName = {};
-  models.forEach(function (m) { byName[m.name.toLowerCase().replace(/\s+/g, " ")] = m; });
-  var re = new RegExp("(^|[^A-Za-z0-9])(" + models.map(function (m) {
-    return m.name.trim().split(/\s+/).map(esc).join("[\\s\\u00a0]+");
+  // Each model has a name (its title and its Components card name) and "match":
+  // the words that become 3D links in page text (default: the name; [] = button only)
+  var byName = {}, terms = [];
+  function key(t) { return t.toLowerCase().replace(/\s+/g, " ").trim(); }
+  models.forEach(function (m) {
+    byName[key(m.name)] = m;
+    (m.match || [m.name]).forEach(function (t) { byName[key(t)] = m; terms.push(t); });
+  });
+  // Longest terms first, so "NEO 550" wins over "NEO"
+  terms.sort(function (a, b) { return b.length - a.length; });
+  var re = new RegExp("(^|[^A-Za-z0-9])(" + (terms.length ? terms : ["\u0000"]).map(function (t) {
+    return t.trim().split(/\s+/).map(esc).join("[\\s\\u00a0]+");
   }).join("|") + ")(s?)(?![A-Za-z0-9])", "g");   // "s?": plurals too (CANcoders)
 
   // Wrap each mention of a part name inside el in a clickable span

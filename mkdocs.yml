@@ -70,6 +70,63 @@ extra:
       file: assets/models/systemcore.glb
     - name: CANcoder
       file: assets/models/cancoder.glb
+    - name: Kraken X44
+      file: assets/models/kraken-x44.glb
+    - name: NEO 550
+      file: assets/models/neo-550.glb
+    - name: NEO
+      file: assets/models/neo.glb
+    # "match" = the words that open the model in page text (leave out to use
+    # the name; [] = only the View in 3D button on the Components page)
+    - name: Battery
+      file: assets/models/battery.glb
+      match: []
+    - name: Main breaker
+      file: assets/models/main-breaker.glb
+      match: [main breaker, Main breaker]
+    - name: Power Distribution Hub (PDH)
+      file: assets/models/pdh.glb
+      match: [PDH, Power Distribution Hub]
+    - name: Mini Power Module (MPM)
+      file: assets/models/mpm.glb
+      match: [MPM, Mini Power Module]
+    - name: Voltage Regulator Module (VRM)
+      file: assets/models/vrm.glb
+      match: [VRM, Voltage Regulator Module]
+    - name: Radio Power Module (RPM)
+      file: assets/models/rpm.glb
+      match: [Radio Power Module]   # not "RPM": that also means revolutions per minute
+    - name: VH-109 radio
+      file: assets/models/vh-109.glb
+      match: [VH-109]
+    - name: Robot Signal Light (RSL)
+      file: assets/models/rsl.glb
+      match: [RSL, Robot Signal Light]
+    - name: roboRIO 2.0
+      file: assets/models/roborio.glb
+      match: [roboRIO 2.0, roboRIO]
+    - name: Limelight 4
+      file: assets/models/limelight-4.glb
+      match: [Limelight 4, Limelight]
+    - name: Pigeon 2.0
+      file: assets/models/pigeon.glb
+      match: [Pigeon 2.0, Pigeon]
+    - name: navX
+      file: assets/models/navx.glb
+    - name: WCP ThroughBore Encoder
+      file: assets/models/wcp-through-bore.glb
+      match: [WCP ThroughBore Encoder, WCP ThroughBore]
+    - name: REV Through Bore Encoder
+      file: assets/models/rev-through-bore.glb
+      match: [REV Through Bore Encoder, REV Through Bore]
+    - name: Thrifty Absolute Magnetic Encoder
+      file: assets/models/thrifty-encoder.glb
+    - name: Falcon 500
+      file: assets/models/falcon-500.glb
+    - name: SPARK MAX
+      file: assets/models/spark-max.glb
+    - name: Talon FXS
+      file: assets/models/talon-fxs.glb
   # Suggestion form (Microsoft Forms). See the Editor Guide, "Setting up the suggestion form".
   # form: the form's pre-filled link, with the "Which page?" answer set to PAGE.
   # responses: the link editors use to open the responses (the suggestion queue).
