@@ -45,6 +45,7 @@ extra_javascript:
   - assets/js/motion.js
   - assets/js/countdown.js
   - assets/js/easter-eggs.js
+  - assets/js/models.js
   - assets/js/components.js
   - assets/js/suggest.js
 
@@ -55,6 +56,12 @@ extra_javascript:
 # "end" is the moment the event is over (the day after its last day).
 # if_qualified: true marks events the team only attends if it qualifies.
 extra:
+  # Parts with a 3D model: wherever the name appears in page text, clicking it
+  # opens a 3D viewer. Put the .glb file in docs/assets/models/ (keep it small:
+  # see the Editor Guide, "Adding a 3D model").
+  models:
+    - name: Kraken X60
+      file: assets/models/kraken-x60.glb
   # Suggestion form (Microsoft Forms). See the Editor Guide, "Setting up the suggestion form".
   # form: the form's pre-filled link, with the "Which page?" answer set to PAGE.
   # responses: the link editors use to open the responses (the suggestion queue).

@@ -12,7 +12,8 @@ BIN="$(dirname "$0")/node_modules/.bin/gltf-transform"
 "$BIN" weld "$T/c.glb" "$T/d.glb"
 "$BIN" prune "$T/d.glb" "$T/e.glb"          # drops unused data (texture coordinates)
 "$BIN" simplify "$T/e.glb" "$T/f.glb" --ratio 0 --error 0.0002   # removes triangles you can't see the difference of
-"$BIN" quantize "$T/f.glb" "$T/g.glb"       # smaller numbers, no decoder needed
-node "$(dirname "$0")/fix_colors.mjs" "$T/g.glb" "$OUT"
+# No quantize/Draco/Meshopt step: plain GLB is the most compatible (a quantized
+# Kraken failed to load in Chrome on iPhone).
+node "$(dirname "$0")/fix_colors.mjs" "$T/f.glb" "$OUT"
 rm -rf "$T"
 ls -l "$OUT"

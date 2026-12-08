@@ -70,7 +70,10 @@
     wrap.setAttribute("aria-label", model.name + " 3D model");
     wrap.innerHTML =
       '<div class="rb-model-box">' +
-        '<div class="rb-model-head"><span class="rb-model-title"></span><span class="rb-model-tag"><span class="rb-model-pill">3D</span></span>' +
+        '<div class="rb-model-head"><span class="rb-model-title"></span><span class="rb-model-tag"><span class="rb-model-modes" role="group" aria-label="View mode">' +
+        '<button type="button" class="rb-model-mode is-on" data-mode="3d" aria-pressed="true">3D</button>' +
+        '<button type="button" class="rb-model-mode" data-mode="ar" aria-pressed="false" disabled title="Checking for AR…">AR</button>' +
+        '</span></span>' +
         '<button type="button" class="rb-model-reset">Reset view</button>' +
         '<button type="button" class="rb-model-close" aria-label="Close">&times;</button></div>' +
         '<div class="rb-model-stage"><div class="rb-model-loading"><span class="rb-model-spin"></span>' +
@@ -103,6 +106,22 @@
       mv.cameraOrbit = orbit; mv.cameraTarget = "auto auto auto"; mv.fieldOfView = "auto";
     });
 
+    var arBtn = wrap.querySelector('[data-mode="ar"]'), threeBtn = wrap.querySelector('[data-mode="3d"]');
+    function setMode(m) {
+      threeBtn.classList.toggle("is-on", m === "3d"); threeBtn.setAttribute("aria-pressed", m === "3d");
+      arBtn.classList.toggle("is-on", m === "ar"); arBtn.setAttribute("aria-pressed", m === "ar");
+    }
+    arBtn.addEventListener("click", function () {
+      if (!mv || !mv.canActivateAR) return;
+      setMode("ar");
+      mv.activateAR();
+      // Quick Look and Scene Viewer open outside the page; switch back when the person returns
+      var back = function () { if (document.visibilityState === "visible") { setMode("3d"); document.removeEventListener("visibilitychange", back); } };
+      setTimeout(function () { document.addEventListener("visibilitychange", back); }, 300);
+      setTimeout(function () { if (!document.hidden) setMode("3d"); }, 4000);
+    });
+    threeBtn.addEventListener("click", function () { setMode("3d"); });
+
     loadViewer().then(function () {
       if (!wrap.isConnected) return;
       mv = document.createElement("model-viewer");
@@ -115,10 +134,29 @@
       mv.setAttribute("exposure", "1.05");
       mv.setAttribute("interaction-prompt", "none");
       mv.setAttribute("ar", "");
+      mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
+      // Hide model-viewer's own AR button; the AR switch in the header replaces it
+      var noBtn = document.createElement("span");
+      noBtn.setAttribute("slot", "ar-button"); noBtn.hidden = true;
+      mv.appendChild(noBtn);
       if (!reduce) { mv.setAttribute("auto-rotate", ""); mv.setAttribute("rotation-per-second", "18deg"); mv.setAttribute("auto-rotate-delay", "4000"); }
       mv.addEventListener("progress", function (e) { bar.style.width = Math.round(e.detail.totalProgress * 100) + "%"; });
-      mv.addEventListener("load", function () { loading.classList.add("is-done"); });
-      mv.addEventListener("error", function () { msg.textContent = "The 3D model couldn't be loaded."; loading.classList.add("is-error"); });
+      mv.addEventListener("load", function () {
+        loading.classList.add("is-done");
+        // AR works on phones and tablets that support it (iPhone/iPad Quick Look, Android Scene Viewer)
+        if (mv.canActivateAR) { arBtn.disabled = false; arBtn.title = "View it in your room through the camera"; }
+        else arBtn.title = "AR works on phones and tablets: open this page on one to try it";
+      });
+      mv.addEventListener("ar-status", function (e) {
+        var st = e.detail && e.detail.status;
+        if (st === "session-started") setMode("ar");
+        else if (st === "not-presenting" || st === "failed") setMode("3d");
+      });
+      mv.addEventListener("error", function (e) {
+        var d = e.detail || {}, why = d.sourceError && (d.sourceError.message || d.sourceError);
+        msg.textContent = "The 3D model couldn't be loaded." + (d.type || why ? " (" + [d.type, why].filter(Boolean).join(": ") + ")" : "");
+        loading.classList.add("is-error");
+      });
       stage.appendChild(mv);
     }, function () {
       msg.textContent = "The 3D viewer couldn't be loaded.";

@@ -29,3 +29,16 @@
 *[Driver Station]: The laptop or device and controllers the drive team uses to operate the robot.
 *[driver station]: The laptop or device and controllers the drive team uses to operate the robot.
 *[gear ratio]: How much a gearbox slows a motor down (and multiplies its torque).
+*[FMS]: Field Management System: runs every match, connects to each robot and keeps the score.
+*[FTA]: Field Technical Advisor: the volunteer in charge of the field's technical side.
+*[KoP]: Kit of Parts: the parts and vouchers FIRST gives teams at Kickoff.
+*[RSL]: Robot Signal Light: solid when the robot is on, blinking when it's enabled.
+*[AprilTag]: A printed square marker at a known spot on the field that cameras read to find the robot's position.
+*[AprilTags]: Printed square markers at known spots on the field that cameras read to find the robot's position.
+*[Brownout]: When battery voltage drops so low that the robot controller cuts motor power for a moment.
+*[brownout]: When battery voltage drops so low that the robot controller cuts motor power for a moment.
+*[Brownouts]: When battery voltage drops so low that the robot controller cuts motor power for a moment.
+*[brownouts]: When battery voltage drops so low that the robot controller cuts motor power for a moment.
+*[Coopertition]: Competing hard while still helping and learning from other teams.
+*[Gracious Professionalism]: FIRST's core value: compete fiercely while treating everyone with kindness and respect.
+*[WPILib]: The official software library for programming FRC robots in Java, C++ or Python.
