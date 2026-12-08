@@ -62,6 +62,10 @@ extra:
   models:
     - name: Kraken X60
       file: assets/models/kraken-x60.glb
+    - name: Systemcore
+      file: assets/models/systemcore.glb
+    - name: CANcoder
+      file: assets/models/cancoder.glb
   # Suggestion form (Microsoft Forms). See the Editor Guide, "Setting up the suggestion form".
   # form: the form's pre-filled link, with the "Which page?" answer set to PAGE.
   # responses: the link editors use to open the responses (the suggestion queue).

@@ -17,7 +17,7 @@
   models.forEach(function (m) { byName[m.name.toLowerCase().replace(/\s+/g, " ")] = m; });
   var re = new RegExp("(^|[^A-Za-z0-9])(" + models.map(function (m) {
     return m.name.trim().split(/\s+/).map(esc).join("[\\s\\u00a0]+");
-  }).join("|") + ")(?![A-Za-z0-9])", "g");
+  }).join("|") + ")(s?)(?![A-Za-z0-9])", "g");   // "s?": plurals too (CANcoders)
 
   // Wrap each mention of a part name inside el in a clickable span
   function mark(el) {
@@ -41,13 +41,13 @@
         var model = byName[m[2].toLowerCase().replace(/[\s ]+/g, " ")];
         var span = document.createElement("span");
         span.className = "rb-model-ref";
-        span.textContent = m[2];
+        span.textContent = m[2] + m[3];
         span.setAttribute("role", "button");
         span.setAttribute("tabindex", "0");
         span.setAttribute("data-model", model.name);
         span.title = "View the " + model.name + " in 3D";
         frag.appendChild(span);
-        last = start + m[2].length;
+        last = start + m[2].length + m[3].length;
       }
       frag.appendChild(document.createTextNode(text.slice(last)));
       n.parentNode.replaceChild(frag, n);
