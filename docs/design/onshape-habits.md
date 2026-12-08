@@ -89,6 +89,7 @@ These are the ones we recommend:
 - [ ] Part is clearly named and the document has a version
 - [ ] Material and thickness are set
 - [ ] Hole sizes match the fasteners (see [Fasteners & Hardware](../mechanical/fasteners.md))
+- [ ] For CNC parts: follows the [CNC Part Design Considerations](../mechanical/cnc/design-considerations.md) (hold-down holes, pocket sizes, fits, dog bones)
 - [ ] Moved through its full range of motion with no collisions
 - [ ] Checked by a second person
 - [ ] Change summarized in the Design Slack channel if it affects other subsystems

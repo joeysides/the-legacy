@@ -3,29 +3,23 @@
 !!! todo "Not yet reviewed"
     This category hasn't been reviewed yet, so a significant amount of information is still missing from its pages.
 
-The **Mechanical crew** builds the robot: the frame, the drivetrain and every mechanism that handles game pieces. They work from the Design crew's CAD and keep the robot running at competitions.
+The **Mechanical crew** does the robot's **machining, fabrication and assembly**. They make parts and build the robot from the CAD the [Design](../design/index.md) crew provides, and keep it running at competitions.
 
-## Subsystems
-
-| Page | What's in it |
-|---|---|
-| [Drivetrain](drivetrain.md) | Moves the robot around the field |
-| [Intake](intake.md) | Picks up game pieces |
-| [Elevators & Arms](elevators-and-arms.md) | Raises, extends or positions game pieces to score |
-
-## Building
+## Pages
 
 | Page | What's in it |
 |---|---|
-| [Build Practices](build-practices.md) | How we build, shop habits and equipment |
+| [Build Practices](build-practices.md) | Assembly practices: CAD, thread locker, tightening and FOD |
 | [Fasteners & Hardware](fasteners.md) | Screws, nuts and how to keep them from falling out |
+| [Tools & Machines](tools.md) | The tools and machines we have, and the safety rules for each |
+| [CNC Router](cnc/index.md) | The team's CNC documentation for the Tormach 24R |
 
 ## Works closely with
 
-- **Design:** CAD and design decisions come from the Design crew. Build what's in CAD.
+- **Design:** Mechanical builds the robot from the CAD Design provides.
 - **Electrical:** leave room and mounting points for motors, wiring and sensors.
 - **Software:** mechanisms need sensors and limits the code can use.
 
 Before working in the shop, read [Shop Safety](../new-to-the-team/safety.md).
 
-Know something that should be here? [Suggest a change](../the-legacy/contributing.md). Editors adding a new subsystem page: see the [Editor Guide](../the-legacy/editors.md).
+Know something that should be here? [Suggest a change](../the-legacy/contributing.md).

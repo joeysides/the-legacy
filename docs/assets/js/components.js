@@ -154,6 +154,16 @@
         pop.appendChild(gal);
       }
 
+      // Parts with a 3D model get a "View in 3D" button (models.js)
+      if (window.RB_MODELS_HAS && window.RB_MODELS_HAS(it.name)) {
+        var v3 = document.createElement("button");
+        v3.type = "button";
+        v3.className = "rb-pop-3d";
+        v3.textContent = "View in 3D";
+        v3.addEventListener("click", function () { pin(); window.RB_MODELS_OPEN(it.name, v3); });
+        pop.appendChild(v3);
+      }
+
       var body = document.createElement("div");
       body.className = "rb-pop-body";
       Array.prototype.forEach.call(c.children, function (el) {

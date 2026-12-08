@@ -16,6 +16,8 @@ git push -u origin intake-sensor
 
 ## Rules
 
+- **Keep the WPILib `.gitignore`.** New WPILib projects come with one that leaves out build files (the `build/` and `.gradle/` folders). Don't commit those.
+
 - **`main` always works.** Never push untested code directly to `main`.
 - **One branch per feature or fix.** Keep branches short-lived.
 - **Write useful commit messages.** Say what changed and why: "Lower elevator kP to stop oscillation", not "fix".

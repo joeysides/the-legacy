@@ -11,6 +11,9 @@ The [Mechanism Examples library](https://frcdesign.org/mechanism-examples/) on F
 | [Onshape CAD Habits](onshape-habits.md) | How to set up documents, layout sketches, Part Studios and assemblies so the CAD stays fast and easy to change |
 | [COTS Parts & FRCDesignLib](cots-parts.md) | Putting off-the-shelf parts into your CAD instead of modeling them yourself |
 | [COTS Mechanisms](cots-mechanisms.md) | Ready-made elevator, telescope, climber, shooter and turret kits |
+| [Drivetrain](drivetrain.md) | Drivetrain types and the decisions behind them |
+| [Intake](intake.md) | Intake styles and how to design one |
+| [Elevators & Arms](elevators-and-arms.md) | Raising, extending and positioning game pieces to score |
 | [Testing & Test Data](testing.md) | How to run tests and record results |
 | [Engineering Process (REP)](engineering-process.md) | The team's steps from problem to tested design |
 

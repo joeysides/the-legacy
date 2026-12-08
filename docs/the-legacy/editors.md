@@ -70,7 +70,7 @@ Once the team's events are announced, update `extra.season` near the top of `mkd
 ## Adding a new page
 
 1. Copy a template from the `templates/` folder in the repo:
-    - `subsystem.md` for a mechanism ([download](../assets/downloads/templates/subsystem-template.txt){ download }; for an example, see [Drivetrain](../mechanical/drivetrain.md))
+    - `subsystem.md` for a mechanism ([download](../assets/downloads/templates/subsystem-template.txt){ download }; for an example, see [Drivetrain](../design/drivetrain.md))
     - `how-to.md` for step-by-step instructions ([download](../assets/downloads/templates/how-to-template.txt){ download })
     - `season.md` for a season recap ([download](../assets/downloads/templates/season-template.txt){ download })
 2. Save it (as a `.md` file, if you downloaded it) in the right folder under `docs/`, using lowercase-with-dashes names, e.g. `docs/mechanical/climber.md`. Each category has its own folder: `new-to-the-team`, `parents`, `mechanical`, `electrical`, `software`, `design`, `strategy`, `drive-team`, `marketing`, `team-operations`, `the-legacy`.
@@ -101,7 +101,11 @@ printable: true
 
 ## Adding a 3D model
 
-Parts with a 3D model are clickable wherever their name appears in page text (marked with a dotted underline and a small cube). Clicking one opens a viewer where you can rotate and zoom the part. Links, code and the search box are left alone.
+Parts with a 3D model are clickable where their name appears in reading text (marked with a dotted underline and a small cube). Clicking one opens a viewer where you can rotate and zoom the part. The rule:
+
+- **Clickable** in paragraphs, lists, tables and callout boxes.
+- **Never** in page titles, headings or box titles, and never inside something that's already clickable: links, buttons, the home page cards, tabs, or the Components picture and its name chips.
+- On the Components page, a part's card gets a **View in 3D** button instead.
 
 1. **Export the part from Onshape:** right-click it, choose **Export…**, and pick **GLTF** as the format. (A vendor's STEP file works too: import it into Onshape first, then export it.)
 2. **Shrink it and fix its colors.** Onshape's exports are large, and their colors come out washed out. From the repository folder, run:

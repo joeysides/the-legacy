@@ -9,8 +9,21 @@
   var models = window.RB_MODELS || [];
   if (!models.length || location.protocol === "file:") return;
 
-  var SKIP = "a, code, pre, kbd, script, style, button, input, textarea, select, svg, abbr, " +
-    ".rb-model-ref, .rb-chip, .rb-explorer-chips, .md-search, .md-nav, .headerlink, .rb-comp-links";
+  // The rule: part names become 3D links only in reading text (paragraphs, lists,
+  // tables, callout boxes and the Components cards). Never in titles or headings,
+  // and never inside anything that already does something when clicked or tapped.
+  var SKIP = [
+    // already clickable
+    "a", "button", "summary", "label", "[role=button]", "[onclick]", ".md-button",
+    ".grid.cards", ".rb-legacy-link", ".rb-chip", ".rb-explorer-chips", ".rb-explorer",
+    ".tabbed-labels", ".rb-tracker", ".rb-trap",
+    // titles and headings
+    "h1", "h2", "h3", "h4", "h5", "h6", ".admonition-title", "caption", ".rb-pop-title",
+    // not reading text
+    "code", "pre", "kbd", "script", "style", "input", "textarea", "select", "svg", "abbr",
+    ".rb-model-ref", ".md-search", ".md-nav", ".md-header", ".md-footer", ".headerlink", ".rb-comp-links",
+    ".rb-comp-maker"   // Components cards have a "View in 3D" button instead
+  ].join(", ");
 
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   var byName = {};
@@ -54,6 +67,12 @@
     });
   }
   window.RB_MODELS_MARK = mark;
+  // For a "View in 3D" button (Components cards): RB_MODELS_OPEN("Kraken X60", button)
+  window.RB_MODELS_HAS = function (name) { return !!byName[(name || "").toLowerCase().replace(/\s+/g, " ")]; };
+  window.RB_MODELS_OPEN = function (name, from) {
+    var m = byName[(name || "").toLowerCase().replace(/\s+/g, " ")];
+    if (m) open(m, from);
+  };
 
   var loader = null;
   function loadViewer() {

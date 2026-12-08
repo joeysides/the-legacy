@@ -38,7 +38,7 @@ hide:
 
     ---
 
-    Drivetrain, intake, elevators and arms, plus build practices and fasteners.
+    Machining, fabrication and assembly: assembly practices, fasteners, tools and the CNC router.
 
 -   :material-lightning-bolt:{ .lg .middle } [**Electrical**](electrical/index.md){ .rb-card-link }
 
@@ -50,13 +50,13 @@ hide:
 
     ---
 
-    Code structure, PID control and how we use Git.
+    WPILib code structure, PID, motion profiling, driver input, swerve and Git, with interactive demos.
 
 -   :material-cube-outline:{ .lg .middle } [**Design**](design/index.md){ .rb-card-link }
 
     ---
 
-    Onshape CAD habits, COTS parts and mechanisms, prototyping and test data.
+    Onshape CAD habits, COTS parts and mechanisms, drivetrain, intake and elevators, prototyping and test data.
 
 -   :material-chess-knight:{ .lg .middle } [**Strategy**](strategy/index.md){ .rb-card-link }
 

@@ -11,7 +11,7 @@ Common terms you'll hear around the shop. Many of them also show their definitio
 | **Alliance captain** | One of the top-ranked teams after qualification matches, who picks partners at Alliance Selection. |
 | **Alliance Selection** | After qualification matches, the top-ranked teams become alliance captains and pick partners for the playoffs. Our [Scouting](../strategy/scouting.md) data shapes who we pick. |
 | **AprilTag** | A printed square marker, like a simple QR code, placed at known spots on the field. Cameras such as the Limelight read them to work out where the robot is. |
-| **Arm** | A mechanism that swings around a pivot to move an end effector up, down or out. See [Elevators & Arms](../mechanical/elevators-and-arms.md). |
+| **Arm** | A mechanism that swings around a pivot to move an end effector up, down or out. See [Elevators & Arms](../design/elevators-and-arms.md). |
 | **Autonomous (Auto)** | The opening period of a match where the robot runs pre-programmed code with no driver input. |
 | **Battery Beak** | A handheld tester that plugs into a battery's connector and shows its voltage and health. See [Batteries](../electrical/batteries.md). |
 | **Bearing** | A part that lets a shaft spin smoothly with little friction where it passes through a plate or tube. |
@@ -45,7 +45,7 @@ Common terms you'll hear around the shop. Many of them also show their definitio
 | **Driver Station** | The laptop or device and controllers the drive team uses to operate the robot. |
 | **E-Stop** | Emergency stop: the button at each driver station that disables the robot for the rest of the match. Used when the robot is unsafe or out of control. |
 | **Einstein** | The final playoff round at the [*FIRST*](https://www.firstinspires.org/) Championship, where the division winners play each other. |
-| **Elevator** | A mechanism that moves something straight up and down on sliding stages. See [Elevators & Arms](../mechanical/elevators-and-arms.md). |
+| **Elevator** | A mechanism that moves something straight up and down on sliding stages. See [Elevators & Arms](../design/elevators-and-arms.md). |
 | **Encoder** | A sensor that measures rotation (how far or fast a motor or wheel has turned). |
 | **End effector** | The part of a mechanism that actually touches the game piece (claw, roller, etc.). |
 | **Endgame** | The last part of a match, often with special scoring tasks (like climbing). It frequently decides close matches. |
@@ -69,7 +69,7 @@ Common terms you'll hear around the shop. Many of them also show their definitio
 | **Human player** | The drive team member who handles game pieces off the field, for example feeding them in at a station. See [Drive Team](../drive-team/index.md). |
 | **Impact Award** | *FIRST*'s top team award, for a team's long-term impact on its school and community. (Formerly the Chairman's Award.) |
 | **Inspection** | The check every robot must pass at an event before playing, to confirm it meets the rules. See the [Inspection Checklist](../electrical/inspection-checklist.md). |
-| **Intake** | The mechanism that picks game pieces up off the floor or from a station. See [Intake](../mechanical/intake.md). |
+| **Intake** | The mechanism that picks game pieces up off the floor or from a station. See [Intake](../design/intake.md). |
 | **Kickoff** | The day in early January when the season's game is revealed. |
 | **Kit of Parts (KoP)** | The set of parts and vouchers *FIRST* gives teams at Kickoff to help build the robot. |
 | **Limit switch** | A simple switch that tells the code when a mechanism has reached the end of its travel. |

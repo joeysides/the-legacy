@@ -27,35 +27,51 @@ output = kP * error  +  kI * (sum of error over time)  +  kD * (rate of change o
 
 For mechanisms fighting gravity (arms, elevators), add a **feedforward** term: a constant or calculated output that holds the mechanism up on its own. PID then only has to correct small errors, which makes tuning much easier.
 
+WPILib has feedforward classes for this: `ElevatorFeedforward` (kS, kG, kV, kA) and `ArmFeedforward`, which accounts for gravity changing with the arm's angle. The [demo](#try-it-elevator-demo) below shows why it matters.
+
+## Try it: elevator demo
+
+Tune a simulated elevator yourself. Work through the numbered examples in order, then try your own settings: drag the sliders, drag the target up or down, and tick **Drained battery** to see why tuning should be checked on a weaker battery. The faint gray line is your previous run, for comparison.
+
+<div class="rb-pid" data-pid>
+<p><em>The interactive demo needs JavaScript.</em></p>
+</div>
+
+!!! note "About the demo"
+    The elevator here is a simple made-up model, not our robot, and the gains are in volts, the same units as WPILib's feedforward classes. Real gains depend on the gearing, weight and motor, so tune on the real mechanism.
+
+## In WPILib
+
+WPILib's `PIDController` does the PID math; add the feedforward and send the total to the motor as **volts**. Using volts (not percent output) means the same gains work whether the battery is fresh or tired.
+
 ```java
-double output = kP * error + kD * derivative + kG; // kG = power needed to hold against gravity
-```
+public class Elevator extends SubsystemBase {
+    private final TalonFX motor = new TalonFX(Constants.Elevator.MOTOR_ID);
+    private final VoltageOut voltage = new VoltageOut(0);
+    private final PIDController pid = new PIDController(40, 0, 6);        // kP, kI, kD
+    private final ElevatorFeedforward feedforward = new ElevatorFeedforward(0, 1.8, 1.2); // kS, kG, kV
+    private double targetMeters = 0;
 
-For arms, gravity's effect changes with angle, so use `kG * Math.cos(armAngle)`.
-
-## Simple Java example
-
-```java
-public class PID {
-    private final double kP, kI, kD;
-    private double integral = 0, lastError = 0;
-
-    public PID(double kP, double kI, double kD) {
-        this.kP = kP; this.kI = kI; this.kD = kD;
+    public Command toHeight(double meters) {
+        return runOnce(() -> targetMeters = meters);
     }
 
-    public double calculate(double target, double current, double dtSeconds) {
-        double error = target - current;
-        integral += error * dtSeconds;
-        integral = Math.max(-1, Math.min(1, integral)); // clamp to prevent windup
-        double derivative = (error - lastError) / dtSeconds;
-        lastError = error;
-        return kP * error + kI * integral + kD * derivative;
+    public double getHeightMeters() {
+        return motor.getPosition().getValueAsDouble() * Constants.Elevator.METERS_PER_ROTATION;
     }
 
-    public void reset() { integral = 0; lastError = 0; }
+    @Override
+    public void periodic() {  // runs every 20 ms
+        double volts = pid.calculate(getHeightMeters(), targetMeters) + feedforward.calculate(0);
+        motor.setControl(voltage.withOutput(volts));
+    }
 }
 ```
 
+- To limit integral windup, use `pid.setIZone(...)` or `pid.setIntegratorRange(...)`.
+- For an arm, use `ArmFeedforward` and pass the arm's angle (in radians, 0 = horizontal).
+- Motor controllers like the Kraken (Phoenix 6) and SPARK MAX can also run PID **on the motor controller itself**, which updates faster than robot code. The tuning ideas on this page are the same either way.
+- Moving to a new height in one jump is harsh on the mechanism; see [Motion Profiling](motion-profiling.md) for the smooth way.
+
 !!! tip
-    Record final gains in `Constants`, with a comment saying what they were tuned on (date, battery, robot weight).
+    Record final gains in `Constants.java`, with a comment saying what they were tuned on (date, battery, robot weight).

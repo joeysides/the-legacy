@@ -46,6 +46,10 @@ extra_javascript:
   - assets/js/countdown.js
   - assets/js/easter-eggs.js
   - assets/js/models.js
+  - assets/js/pid-demo.js
+  - assets/js/profile-demo.js
+  - assets/js/input-demo.js
+  - assets/js/swerve-demo.js
   - assets/js/components.js
   - assets/js/suggest.js
 
@@ -151,11 +155,18 @@ nav:
       - parents/index.md
   - Mechanical:
       - mechanical/index.md
-      - Drivetrain: mechanical/drivetrain.md
-      - Intake: mechanical/intake.md
-      - Elevators & Arms: mechanical/elevators-and-arms.md
       - Build Practices: mechanical/build-practices.md
       - Fasteners & Hardware: mechanical/fasteners.md
+      - Tools & Machines: mechanical/tools.md
+      - CNC Router:
+          - mechanical/cnc/index.md
+          - Part Design Considerations: mechanical/cnc/design-considerations.md
+          - Creating NC Files: mechanical/cnc/creating-nc-files.md
+          - Operating the Tormach: mechanical/cnc/operating.md
+          - Electronic Tool Setter (ETS): mechanical/cnc/ets.md
+          - Touch Probe: mechanical/cnc/touch-probe.md
+          - Spoil Board Maintenance: mechanical/cnc/spoil-board.md
+          - Tube Milling Fixture: mechanical/cnc/tube-fixture.md
   - Electrical:
       - electrical/index.md
       - Components: electrical/components.md
@@ -172,12 +183,18 @@ nav:
       - software/index.md
       - Code Structure: software/code-structure.md
       - PID Control: software/pid-control.md
+      - Motion Profiling: software/motion-profiling.md
+      - Driver Input: software/driver-input.md
+      - Swerve Drive: software/swerve-drive.md
       - Git & Version Control: software/version-control.md
   - Design:
       - design/index.md
       - Onshape CAD Habits: design/onshape-habits.md
       - COTS Parts & FRCDesignLib: design/cots-parts.md
       - COTS Mechanisms: design/cots-mechanisms.md
+      - Drivetrain: design/drivetrain.md
+      - Intake: design/intake.md
+      - Elevators & Arms: design/elevators-and-arms.md
       - Testing & Test Data: design/testing.md
       - Engineering Process (REP): design/engineering-process.md
   - Strategy:
