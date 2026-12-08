@@ -13,6 +13,7 @@
 {% endblock %}
 {% block scripts %}
   <script>window.RB_SUGGEST = {{ (config.extra.suggestions or {}) | tojson }};</script>
+  <script>window.RB_MODELS = [{% for m in config.extra.models or [] %}{"name": {{ m.name | tojson }}, "src": {{ m.file | url | tojson }}}{% if not loop.last %}, {% endif %}{% endfor %}]; window.RB_MV_SRC = {{ 'assets/js/vendor/model-viewer.min.js' | url | tojson }};</script>
   {{ super() }}
   <!-- Invisible layer that carries the blue sweep during page transitions. -->
   <div class="rb-vt-wipe" aria-hidden="true"></div>

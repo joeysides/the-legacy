@@ -1,0 +1,11 @@
+{
+  "name": "legacy-model-tools",
+  "private": true,
+  "description": "Shrinks and color-fixes GLB models for The Legacy's 3D viewer. See prepare_model.sh.",
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1"
+  }
+}

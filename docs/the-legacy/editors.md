@@ -99,6 +99,24 @@ printable: true
 ---
 ```
 
+## Adding a 3D model
+
+Parts with a 3D model are clickable wherever their name appears in page text (marked with a dotted underline and a small cube). Clicking one opens a viewer where you can rotate and zoom the part. Links, code and the search box are left alone.
+
+1. **Export the part from Onshape:** right-click it, choose **Export…**, and pick **GLTF** as the format. (A vendor's STEP file works too: import it into Onshape first, then export it.)
+2. **Shrink it and fix its colors.** Onshape's exports are large, and their colors come out washed out. From the repository folder, run:
+   `sh tools/models/prepare_model.sh path/to/export.glb docs/assets/models/part-name.glb`
+   (Needs Node.js. The first time only, run `npm install` inside `tools/models`.) Aim for a file of a few megabytes at most, so it opens quickly on phones.
+3. **List it in `mkdocs.yml`** under `extra.models`, using the exact name as it's written on the site:
+   ```yaml
+   models:
+     - name: Kraken X60
+       file: assets/models/kraken-x60.glb
+   ```
+4. Check a page that mentions the part: the name should have the dotted underline, and clicking it should show the model.
+
+Browsers won't open 3D files from a folder, so part names aren't clickable in the offline copy.
+
 ## Previewing locally (optional)
 
 ```bash

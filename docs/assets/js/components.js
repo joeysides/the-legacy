@@ -172,6 +172,8 @@
         pop.appendChild(l);
       }
       pop.setAttribute("aria-label", it.name);
+      // Part names with a 3D model become clickable in the card too (models.js)
+      if (window.RB_MODELS_MARK) window.RB_MODELS_MARK(pop);
     }
 
     function pin() {

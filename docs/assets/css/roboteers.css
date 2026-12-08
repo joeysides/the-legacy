@@ -390,3 +390,87 @@
 
 /* Easter-Eggs hints: the small stacked triangles after the melody hint */
 .md-typeset .rb-tri { display: inline-block; margin-left: 0.3em; vertical-align: middle; text-align: center; font-size: 0.75em; line-height: 1; letter-spacing: 0.05em; color: var(--md-default-fg-color); }
+
+/* ---------- 3D part viewer (models.js) ---------- */
+/* Part names with a 3D model: dotted team-blue underline and a small cube */
+.md-typeset .rb-model-ref, .rb-pop .rb-model-ref {
+  cursor: pointer; color: inherit; border-bottom: 1.5px dotted #4D5BFF; border-radius: 2px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.md-typeset .rb-model-ref::after, .rb-pop .rb-model-ref::after {
+  content: ""; display: inline-block; width: 0.85em; height: 0.85em; margin-left: 0.2em; vertical-align: -0.08em;
+  background-color: #4D5BFF;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A.99.99 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18s.41.06.57.18l7.9 4.44c.32.17.53.5.53.88zM12 4.15 6.04 7.5 12 10.85l5.96-3.35zM5 15.91l6 3.38v-6.71L5 9.21zm14 0v-6.7l-6 3.37v6.71z"/></svg>') center / contain no-repeat;
+          mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A.99.99 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18s.41.06.57.18l7.9 4.44c.32.17.53.5.53.88zM12 4.15 6.04 7.5 12 10.85l5.96-3.35zM5 15.91l6 3.38v-6.71L5 9.21zm14 0v-6.7l-6 3.37v6.71z"/></svg>') center / contain no-repeat;
+}
+.md-typeset .rb-model-ref:hover, .md-typeset .rb-model-ref:focus-visible,
+.rb-pop .rb-model-ref:hover, .rb-pop .rb-model-ref:focus-visible {
+  outline: none; background: rgba(77, 91, 255, 0.16); border-bottom-style: solid;
+}
+[data-md-color-scheme="default"] .md-typeset .rb-model-ref, [data-md-color-scheme="default"] .rb-pop .rb-model-ref { border-bottom-color: #00078F; }
+[data-md-color-scheme="default"] .md-typeset .rb-model-ref::after, [data-md-color-scheme="default"] .rb-pop .rb-model-ref::after { background-color: #00078F; }
+
+.rb-model-open { overflow: hidden; }
+.rb-model-modal {
+  position: fixed; inset: 0; z-index: 1001; display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px);
+  animation: rb-model-fade 0.2s ease-out;
+}
+.rb-model-box {
+  --rb-model-bg: radial-gradient(ellipse at 50% 40%, #3a3d4e 0%, #17181e 72%);
+  display: flex; flex-direction: column; width: min(52rem, 100%); height: min(38rem, 100%);
+  border-radius: 14px; overflow: hidden; background: #15161b; border: 2px solid #4D5BFF;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); animation: rb-model-pop 0.28s cubic-bezier(.3, 1.3, .5, 1);
+}
+[data-md-color-scheme="default"] .rb-model-box { --rb-model-bg: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #e6e8f0 75%); background: #e6e8f0; border-color: #00078F; }
+.rb-model-head {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem 0.55rem 1rem;
+  background: #00078F; color: #fff; font-weight: 700; font-size: 0.8rem;
+}
+.rb-model-title { font-family: "Revamped", var(--md-text-font-family), sans-serif; letter-spacing: 0.04em; }
+.rb-model-tag { flex: 1; }
+.rb-model-tag::before { content: none; }
+.rb-model-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; }
+.rb-model-reset {
+  border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer;
+  background: transparent; color: #fff; font-size: 0.65rem; font-weight: 400;
+}
+.rb-model-reset:hover, .rb-model-reset:focus-visible { outline: none; background: #4D5BFF; border-color: #4D5BFF; }
+.rb-model-close {
+  width: 1.7rem; height: 1.7rem; border: 0; border-radius: 50%; cursor: pointer; font-size: 1.1rem; line-height: 1;
+  color: #fff; background: rgba(255, 255, 255, 0.15);
+}
+.rb-model-close:hover, .rb-model-close:focus-visible { outline: none; background: #4D5BFF; }
+.rb-model-stage { position: relative; flex: 1; min-height: 0; background: var(--rb-model-bg); }
+.rb-model-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+.rb-model-loading {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem;
+  color: #AFAFAF; font-size: 0.75rem; transition: opacity 0.3s; pointer-events: none; z-index: 1;
+}
+.rb-model-loading.is-done { opacity: 0; }
+.rb-model-spin {
+  width: 2rem; height: 2rem; border-radius: 50%; border: 3px solid rgba(77, 91, 255, 0.25); border-top-color: #4D5BFF;
+  animation: rb-model-spin 0.8s linear infinite;
+}
+.rb-model-loading.is-error .rb-model-spin, .rb-model-loading.is-error .rb-model-bar { display: none; }
+.rb-model-bar { width: 10rem; height: 4px; border-radius: 2px; background: rgba(77, 91, 255, 0.2); overflow: hidden; }
+.rb-model-bar i { display: block; width: 0; height: 100%; background: #4D5BFF; transition: width 0.2s; }
+.rb-model-help { padding: 0.45rem 1rem; font-size: 0.62rem; text-align: center; color: #8A8A8A; background: rgba(0, 0, 0, 0.25); }
+[data-md-color-scheme="default"] .rb-model-help { color: #4E4E4E; background: rgba(0, 0, 0, 0.05); }
+@keyframes rb-model-fade { from { opacity: 0; } }
+@keyframes rb-model-pop { from { opacity: 0; transform: scale(0.94); } }
+@keyframes rb-model-spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) {
+  .rb-model-modal { padding: 0; }
+  .rb-model-box { width: 100%; height: 100%; border-radius: 0; border: 0; }
+  .rb-model-help { font-size: 0.58rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-model-modal, .rb-model-box { animation: none; }
+}
+@media print {
+  .rb-model-modal { display: none !important; }
+  .md-typeset .rb-model-ref { border-bottom: 0; }
+  .md-typeset .rb-model-ref::after { display: none; }
+}
+.rb-model-pill { padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(255, 255, 255, 0.18); }
