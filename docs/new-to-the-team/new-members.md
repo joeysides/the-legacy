@@ -62,7 +62,10 @@ If we qualify at a regional, by winning or earning a qualifying award, we compet
 
 ## What it costs
 
-The team has no monetary cost to students outside of their own travel expenses for competitions.
+The team has no monetary cost to students outside of their own travel expenses for competitions and a one-time hat fee.
+
+!!! note "Team hat"
+    Each student pays a one-time cost of $25 for their team hat. The hat is theirs to keep, and they can wear it every season.
 
 ## Expectations
 

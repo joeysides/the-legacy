@@ -85,6 +85,7 @@ These are set at the top of a page's file, between `---` lines (called front mat
 |---|---|
 | **Owner tag** ("Owned by the Electrical crew") | Pages in the six crew categories get this automatically. To set or change it, add `owner: Drive Team Mentors` (or any name) to the page's front matter. |
 | **Last updated** date | Automatic, from the page's change history on GitHub. |
+| **Last reviewed** date | Set by hand. When the crew that owns a page checks it from top to bottom and confirms it's still accurate, add `reviewed:` with that day's date to the page's front matter, like `reviewed: 2026-12-09`. Until then it shows a dash. Update it every time the page is reviewed, even if nothing changed. |
 | **Suggest a change to this page** link | Automatic. Once the suggestion form is set up (see [Setting up the suggestion form](#setting-up-the-suggestion-form)), it opens the form in a pop-up with the page already filled in. |
 | **Print checklist** button | Add `printable: true` to the page's front matter. Printing hides the menus and turns checkboxes into empty boxes to tick by hand. |
 | **Hover definitions** | Add a line to `includes/abbreviations.md`, like `*[PID]: A control loop that drives a mechanism to a target.` The word then shows that definition anywhere it appears. Keep these in step with the [Glossary](../new-to-the-team/glossary.md). |
@@ -96,6 +97,7 @@ Example front matter:
 ---
 owner: Drive Team Mentors
 printable: true
+reviewed: 2026-12-09
 ---
 ```
 

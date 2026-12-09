@@ -2,6 +2,8 @@
   The Legacy: page footer shown at the bottom of every page (except the home page).
   - Owned by: from the page's "owner:" front matter, or the crew whose section it's in.
   - Last updated: from the Git history (git-revision-date-localized plugin).
+  - Last reviewed: from the page's "reviewed:" front matter (e.g. reviewed: 2026-12-09),
+    set by hand when the owning crew checks the page. Shows a dash until it's set.
   - Suggest a change to this page: opens the suggestion form (extra.suggestions.form in
     mkdocs.yml) in a pop-up with this page filled in; without it, the Suggest a Change page.
 -#}
@@ -31,6 +33,11 @@
         <span>Last updated {{ updated }}</span>
       </span>
     {% endif %}
+    {% set reviewed = page.meta.reviewed if page.meta and page.meta.reviewed else "" %}
+    <span class="md-source-file__fact rb-reviewed">
+      <span class="md-icon" title="Last reviewed">{% include ".icons/material/clipboard-check-outline.svg" %}</span>
+      <span>Last reviewed {% if reviewed %}{{ reviewed.strftime("%B %-d, %Y") if reviewed.strftime is defined else reviewed }}{% else %}<span class="rb-reviewed-blank" title="Not reviewed yet">&mdash;</span>{% endif %}</span>
+    </span>
     <span class="md-source-file__fact rb-suggest">
       <span class="md-icon">{% include ".icons/material/comment-edit-outline.svg" %}</span>
       <a class="rb-suggest-link" data-page="{{ page.title }}" href="{{ base_url }}/the-legacy/{{ 'contributing/' if config.use_directory_urls else 'contributing.html' }}">Suggest a change to this page</a>
